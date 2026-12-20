@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.6.3",
-          "buildVersion": "14",
+          "version": "1.7.0",
+          "buildVersion": "18",
           "date": "2026-12-21",
-          "localizedDescription": "Card de cont mai curat.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.3.ipa",
-          "size": 6677871,
+          "localizedDescription": "Conturi BIGOS: intri cu Google sau cu un cod pe mail. Punctele și lista se păstrează pe orice telefon.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.7.0.ipa",
+          "size": 6679902,
           "minOSVersion": "15.0"
         }
       ],
