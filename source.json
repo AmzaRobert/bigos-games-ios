@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.7.1",
-          "buildVersion": "19",
+          "version": "1.7.2",
+          "buildVersion": "20",
           "date": "2026-12-21",
-          "localizedDescription": "Muzică și efecte sonore în Flappy Burger și Burger vs Mozza.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.7.1.ipa",
-          "size": 6684204,
+          "localizedDescription": "Sunet mai tare în jocuri; pe iPhone se aude și pe silențios.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.7.2.ipa",
+          "size": 6684655,
           "minOSVersion": "15.0"
         }
       ],
