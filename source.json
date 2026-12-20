@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.2.0",
-          "buildVersion": "4",
+          "version": "1.2.2",
+          "buildVersion": "6",
           "date": "2026-12-20",
-          "localizedDescription": "Design nou: bară de navigare jos, carusel, carduri, scoruri și puncte BIGOS.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.2.0.ipa",
-          "size": 4744313,
+          "localizedDescription": "Animație la câștig (licărire + linie LED), texte fără suprapuneri, culori vii la punctaje.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.2.2.ipa",
+          "size": 4745757,
           "minOSVersion": "15.0"
         }
       ],
