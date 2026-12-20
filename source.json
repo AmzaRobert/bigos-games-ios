@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.6.2",
-          "buildVersion": "13",
-          "date": "2026-12-20",
-          "localizedDescription": "Ferește-te de cartofii Bigos!",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.2.ipa",
-          "size": 6677866,
+          "version": "1.6.3",
+          "buildVersion": "14",
+          "date": "2026-12-21",
+          "localizedDescription": "Card de cont mai curat.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.3.ipa",
+          "size": 6677871,
           "minOSVersion": "15.0"
         }
       ],
