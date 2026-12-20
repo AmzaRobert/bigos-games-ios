@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.6.0",
-          "buildVersion": "11",
+          "version": "1.6.1",
+          "buildVersion": "12",
           "date": "2026-12-20",
-          "localizedDescription": "Flappy Burger, cont BIGOS cu Google sau email, profil, puncte și listă în cont.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.0.ipa",
-          "size": 6622716,
+          "localizedDescription": "Flappy Burger cu burgerul BIGOS și cartofi pai adevărați.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.1.ipa",
+          "size": 6677847,
           "minOSVersion": "15.0"
         }
       ],
