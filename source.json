@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.3.0",
-          "buildVersion": "7",
+          "version": "1.4.0",
+          "buildVersion": "8",
           "date": "2026-12-20",
-          "localizedDescription": "Secțiune nouă: Meniul BIGOS cu 50 de produse, poze, ingrediente și prețuri.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.3.0.ipa",
-          "size": 5181138,
+          "localizedDescription": "Meniu cu prețurile din restaurant, Lista mea, butoane Bolt și Glovo, categorii noi de băuturi.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.4.0.ipa",
+          "size": 5193234,
           "minOSVersion": "15.0"
         }
       ],
