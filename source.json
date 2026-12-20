@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.5.0",
-          "buildVersion": "10",
+          "version": "1.6.0",
+          "buildVersion": "11",
           "date": "2026-12-20",
-          "localizedDescription": "Poze produse, logo Bolt Food și Glovo, slide Vezi meniul BIGOS, lista se copiază automat. Zâmbește, Bigos te iubește!",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.5.0.ipa",
-          "size": 6166331,
+          "localizedDescription": "Flappy Burger, cont BIGOS cu Google sau email, profil, puncte și listă în cont.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.0.ipa",
+          "size": 6622716,
           "minOSVersion": "15.0"
         }
       ],
