@@ -1,5 +1,5 @@
 {
-  "name": "BIGOS GAMES",
+  "name": "Bigos Burgers",
   "identifier": "ro.bigos.source",
   "subtitle": "Jocurile BIGOS",
   "description": "Sursa oficială BIGOS GAMES HUB pentru SideStore.",
@@ -8,10 +8,10 @@
   "tintColor": "#F7CF1F",
   "apps": [
     {
-      "name": "BIGOS GAMES HUB",
+      "name": "Bigos Burgers",
       "bundleIdentifier": "ro.bigos.gameshub",
       "developerName": "BIGOS",
-      "subtitle": "Platforma de jocuri BIGOS",
+      "subtitle": "Meniu, jocuri și lista ta BIGOS",
       "localizedDescription": "Jocurile BIGOS într-o singură aplicație. Primul joc: X și 0 – Burger vs Mozza.",
       "iconURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/icon.png",
       "tintColor": "#F7CF1F",
@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.4.0",
-          "buildVersion": "8",
+          "version": "1.4.1",
+          "buildVersion": "9",
           "date": "2026-12-20",
-          "localizedDescription": "Meniu cu prețurile din restaurant, Lista mea, butoane Bolt și Glovo, categorii noi de băuturi.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.4.0.ipa",
-          "size": 5193234,
+          "localizedDescription": "Aplicația se numește acum Bigos Burgers.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.4.1.ipa",
+          "size": 5193037,
           "minOSVersion": "15.0"
         }
       ],

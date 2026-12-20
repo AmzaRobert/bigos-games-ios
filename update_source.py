@@ -2,7 +2,7 @@
 import json, sys, os, datetime
 v, build, notes = sys.argv[1], sys.argv[2], sys.argv[3]
 RAW = 'https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/'
-ipa = f'ipa/BIGOS-GAMES-HUB-{v}.ipa'
+ipa = f'ipa/BIGOS-BURGERS-{v}.ipa'
 src = json.load(open('source.json')) if os.path.exists('source.json') else {
   "name": "BIGOS GAMES", "identifier": "ro.bigos.source", "subtitle": "Jocurile BIGOS",
   "description": "Sursa oficială BIGOS GAMES HUB pentru SideStore.", "iconURL": RAW + "icon.png",

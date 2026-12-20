@@ -1,4 +1,4 @@
-# BIGOS GAMES – sursă SideStore
+# Bigos Burgers – sursă SideStore
 
 Adaugă această sursă în SideStore (Sources → +):
 
