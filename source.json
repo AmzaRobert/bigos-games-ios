@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.6.1",
-          "buildVersion": "12",
+          "version": "1.6.2",
+          "buildVersion": "13",
           "date": "2026-12-20",
-          "localizedDescription": "Flappy Burger cu burgerul BIGOS și cartofi pai adevărați.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.1.ipa",
-          "size": 6677847,
+          "localizedDescription": "Ferește-te de cartofii Bigos!",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.6.2.ipa",
+          "size": 6677866,
           "minOSVersion": "15.0"
         }
       ],
