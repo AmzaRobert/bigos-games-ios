@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.1.0",
-          "buildVersion": "3",
+          "version": "1.2.0",
+          "buildVersion": "4",
           "date": "2026-12-20",
-          "localizedDescription": "Aplicație instalabilă, tema galbenă și logo-ul BIGOS. Joc: X și 0 – Burger vs Mozza.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.1.0.ipa",
-          "size": 4689289,
+          "localizedDescription": "Design nou: bară de navigare jos, carusel, carduri, scoruri și puncte BIGOS.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-GAMES-HUB-1.2.0.ipa",
+          "size": 4744313,
           "minOSVersion": "15.0"
         }
       ],
