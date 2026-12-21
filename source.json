@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.3",
-          "buildVersion": "33",
+          "version": "1.9.4",
+          "buildVersion": "34",
           "date": "2026-12-21",
-          "localizedDescription": "BIGOS CASINO: jackpot o dată la 30 de zile.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.3.ipa",
-          "size": 6933415,
+          "localizedDescription": "Coduri valabile 48 de ore, cu cronometru.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.4.ipa",
+          "size": 6935341,
           "minOSVersion": "15.0"
         }
       ],
