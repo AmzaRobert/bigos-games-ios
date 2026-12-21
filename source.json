@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.7.2",
-          "buildVersion": "20",
+          "version": "1.8.0",
+          "buildVersion": "21",
           "date": "2026-12-21",
-          "localizedDescription": "Sunet mai tare în jocuri; pe iPhone se aude și pe silențios.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.7.2.ipa",
-          "size": 6684655,
+          "localizedDescription": "Joc nou: Păcănele BIGOS, cu jackpot burger gratis.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.8.0.ipa",
+          "size": 6790935,
           "minOSVersion": "15.0"
         }
       ],
