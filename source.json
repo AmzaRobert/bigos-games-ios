@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.8.5",
-          "buildVersion": "26",
+          "version": "1.8.6",
+          "buildVersion": "28",
           "date": "2026-12-21",
-          "localizedDescription": "BIGOS CASINO: vocea de JACKPOT pornește mai repede.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.8.5.ipa",
-          "size": 6929288,
+          "localizedDescription": "BIGOS CASINO: jackpot-ul e un burger la 1 leu.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.8.6.ipa",
+          "size": 6929341,
           "minOSVersion": "15.0"
         }
       ],
