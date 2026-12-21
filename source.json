@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.0",
-          "buildVersion": "30",
+          "version": "1.9.1",
+          "buildVersion": "31",
           "date": "2026-12-21",
           "localizedDescription": "Recompense noi și jackpot de 1000 de puncte la BIGOS CASINO.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.0.ipa",
-          "size": 6933110,
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.1.ipa",
+          "size": 6933243,
           "minOSVersion": "15.0"
         }
       ],
