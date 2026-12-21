@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.8.7",
-          "buildVersion": "29",
+          "version": "1.9.0",
+          "buildVersion": "30",
           "date": "2026-12-21",
-          "localizedDescription": "BIGOS CASINO: muzică nouă.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.8.7.ipa",
-          "size": 6929776,
+          "localizedDescription": "Recompense noi și jackpot de 1000 de puncte la BIGOS CASINO.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.0.ipa",
+          "size": 6933110,
           "minOSVersion": "15.0"
         }
       ],
