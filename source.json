@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.5",
-          "buildVersion": "35",
+          "version": "1.9.6",
+          "buildVersion": "36",
           "date": "2026-12-21",
-          "localizedDescription": "Codurile mele: doar ceasul.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.5.ipa",
-          "size": 6935381,
+          "localizedDescription": "Ceasul codurilor: verde → galben → roșu.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.6.ipa",
+          "size": 6935673,
           "minOSVersion": "15.0"
         }
       ],
