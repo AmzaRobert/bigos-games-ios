@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.6",
-          "buildVersion": "36",
+          "version": "1.9.7",
+          "buildVersion": "37",
           "date": "2026-12-21",
-          "localizedDescription": "Ceasul codurilor: verde → galben → roșu.",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.6.ipa",
-          "size": 6935673,
+          "localizedDescription": "Ștergere cont din aplicație, regulament casino.",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.7.ipa",
+          "size": 6940148,
           "minOSVersion": "15.0"
         }
       ],
