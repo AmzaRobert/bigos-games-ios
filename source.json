@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.11",
-          "buildVersion": "45",
+          "version": "1.9.12",
+          "buildVersion": "47",
           "date": "2026-12-22",
-          "localizedDescription": "Locația BIGOS Ford și card nou de program",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.11.ipa",
-          "size": 6944899,
+          "localizedDescription": "Încărcare mai plăcută: bare animate în Recompense și la pozele din Meniu",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.12.ipa",
+          "size": 6945476,
           "minOSVersion": "15.0"
         }
       ],
