@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.13",
-          "buildVersion": "48",
+          "version": "1.9.14",
+          "buildVersion": "49",
           "date": "2026-12-22",
-          "localizedDescription": "Animații fine la butoane și între ecrane",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.13.ipa",
-          "size": 6945869,
+          "localizedDescription": "Acasă: Oferte BIGOS, carusel cu ofertele active",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.14.ipa",
+          "size": 6947072,
           "minOSVersion": "15.0"
         }
       ],
