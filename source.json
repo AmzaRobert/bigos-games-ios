@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.8",
-          "buildVersion": "39",
+          "version": "1.9.9",
+          "buildVersion": "41",
           "date": "2026-12-22",
-          "localizedDescription": "Acasă: Restaurantul BIGOS – deschis acum, Sună, Hartă, Waze",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.8.ipa",
-          "size": 6941510,
+          "localizedDescription": "Card Punctele tale cu progres până la următoarea recompensă",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.9.ipa",
+          "size": 6942469,
           "minOSVersion": "15.0"
         }
       ],
