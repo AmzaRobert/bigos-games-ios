@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.17",
-          "buildVersion": "56",
+          "version": "1.9.18",
+          "buildVersion": "57",
           "date": "2026-12-22",
-          "localizedDescription": "BIGOS Tycoon în 3D",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.17.ipa",
-          "size": 7172790,
+          "localizedDescription": "Confetti la pragul de recompensă",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.18.ipa",
+          "size": 7174164,
           "minOSVersion": "15.0"
         }
       ],
