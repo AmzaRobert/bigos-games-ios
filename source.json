@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.15",
-          "buildVersion": "52",
+          "version": "1.9.16",
+          "buildVersion": "55",
           "date": "2026-12-22",
-          "localizedDescription": "Meniu: secțiunea Bestsellers",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.15.ipa",
-          "size": 6947458,
+          "localizedDescription": "Joc nou: BIGOS Tycoon cu Mo de la BIGOS TV",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.16.ipa",
+          "size": 6993488,
           "minOSVersion": "15.0"
         }
       ],
