@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.25",
-          "buildVersion": "67",
+          "version": "1.9.26",
+          "buildVersion": "69",
           "date": "2026-12-22",
-          "localizedDescription": "Codurile pe tot ecranul la casă",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.25.ipa",
-          "size": 8702433,
+          "localizedDescription": "BIGOS Tycoon: hartă 3D, vreme pe orașe, mese de 4, clienți nervoși",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.26.ipa",
+          "size": 8717923,
           "minOSVersion": "15.0"
         }
       ],
