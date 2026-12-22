@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.18",
-          "buildVersion": "57",
+          "version": "1.9.19",
+          "buildVersion": "58",
           "date": "2026-12-22",
-          "localizedDescription": "Confetti la pragul de recompensă",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.18.ipa",
-          "size": 7174164,
+          "localizedDescription": "BIGOS Tycoon: meniu, orașe, grafică realistă, muzică",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.19.ipa",
+          "size": 8435995,
           "minOSVersion": "15.0"
         }
       ],
