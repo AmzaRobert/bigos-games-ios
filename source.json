@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.20",
-          "buildVersion": "60",
+          "version": "1.9.21",
+          "buildVersion": "61",
           "date": "2026-12-22",
-          "localizedDescription": "BIGOS Tycoon: grafică nouă și Mo animat",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.20.ipa",
-          "size": 8611396,
+          "localizedDescription": "BIGOS Tycoon: clienți nervoși în stil animat",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.21.ipa",
+          "size": 8822238,
           "minOSVersion": "15.0"
         }
       ],
