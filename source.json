@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.29",
-          "buildVersion": "75",
+          "version": "1.9.30",
+          "buildVersion": "77",
           "date": "2026-12-23",
-          "localizedDescription": "Punct roșu pentru oferte noi la Recompense + reparație Acasă",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.29.ipa",
-          "size": 8725743,
+          "localizedDescription": "Ofertele cu termen arată cât mai durează",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.30.ipa",
+          "size": 8726557,
           "minOSVersion": "15.0"
         }
       ],
