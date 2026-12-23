@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.35",
-          "buildVersion": "85",
+          "version": "1.9.36",
+          "buildVersion": "86",
           "date": "2026-12-23",
-          "localizedDescription": "Sărbători fericite: card festiv cu numărătoare pe Acasă",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.35.ipa",
-          "size": 8734140,
+          "localizedDescription": "Fiabilitate offline, puncte clare, Merge bine cu, accesibilitate",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.36.ipa",
+          "size": 8736977,
           "minOSVersion": "15.0"
         }
       ],
