@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.28",
-          "buildVersion": "73",
+          "version": "1.9.29",
+          "buildVersion": "75",
           "date": "2026-12-23",
-          "localizedDescription": "BIGOS Tycoon: Bucătarul tău + Shop pe tot ecranul",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.28.ipa",
-          "size": 8724824,
+          "localizedDescription": "Punct roșu pentru oferte noi la Recompense + reparație Acasă",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.29.ipa",
+          "size": 8725743,
           "minOSVersion": "15.0"
         }
       ],
