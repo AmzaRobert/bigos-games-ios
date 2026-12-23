@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.36",
-          "buildVersion": "86",
+          "version": "1.9.37",
+          "buildVersion": "87",
           "date": "2026-12-23",
-          "localizedDescription": "Fiabilitate offline, puncte clare, Merge bine cu, accesibilitate",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.36.ipa",
-          "size": 8736977,
+          "localizedDescription": "Sub 30 lei pe Acasă",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.37.ipa",
+          "size": 8737702,
           "minOSVersion": "15.0"
         }
       ],
