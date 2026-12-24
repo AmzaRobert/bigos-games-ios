@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.46",
-          "buildVersion": "96",
+          "version": "1.9.47",
+          "buildVersion": "97",
           "date": "2026-12-24",
-          "localizedDescription": "Recompense pe trepte de puncte",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.46.ipa",
-          "size": 8754671,
+          "localizedDescription": "BIGOS Tycoon: Seria de zile și Cufărul săptămânii",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.47.ipa",
+          "size": 8756172,
           "minOSVersion": "15.0"
         }
       ],
