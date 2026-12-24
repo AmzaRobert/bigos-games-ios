@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.40",
-          "buildVersion": "90",
+          "version": "1.9.41",
+          "buildVersion": "91",
           "date": "2026-12-24",
-          "localizedDescription": "Ce e nou refăcut: carduri cu iconițe și Încearcă acum",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.40.ipa",
-          "size": 8744537,
+          "localizedDescription": "Lista mea: Completează comanda – cartofi, sos, băutură sau desert dintr-o apăsare",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.41.ipa",
+          "size": 8745678,
           "minOSVersion": "15.0"
         }
       ],
