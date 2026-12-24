@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.37",
-          "buildVersion": "87",
-          "date": "2026-12-23",
-          "localizedDescription": "Sub 30 lei pe Acasă",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.37.ipa",
-          "size": 8737702,
+          "version": "1.9.38",
+          "buildVersion": "88",
+          "date": "2026-12-24",
+          "localizedDescription": "Bara de puncte animată lin, indicator nou în onboarding",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.38.ipa",
+          "size": 8738046,
           "minOSVersion": "15.0"
         }
       ],
