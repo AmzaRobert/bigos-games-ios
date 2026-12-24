@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.42",
-          "buildVersion": "92",
+          "version": "1.9.43",
+          "buildVersion": "93",
           "date": "2026-12-24",
-          "localizedDescription": "Acasă: Comenzile mele – liste salvate cu nume, puse din nou în listă dintr-o apăsare",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.42.ipa",
-          "size": 8748047,
+          "localizedDescription": "Acasă: Salvează direct pe cardul Comandă din nou",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.43.ipa",
+          "size": 8748588,
           "minOSVersion": "15.0"
         }
       ],
