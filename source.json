@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.9.45",
-          "buildVersion": "95",
+          "version": "1.9.46",
+          "buildVersion": "96",
           "date": "2026-12-24",
-          "localizedDescription": "BIGOS Tycoon: Misiunile zilei",
-          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.45.ipa",
-          "size": 8753660,
+          "localizedDescription": "Recompense pe trepte de puncte",
+          "downloadURL": "https://raw.githubusercontent.com/AmzaRobert/bigos-games-ios/main/ipa/BIGOS-BURGERS-1.9.46.ipa",
+          "size": 8754671,
           "minOSVersion": "15.0"
         }
       ],
