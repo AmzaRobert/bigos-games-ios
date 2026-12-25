@@ -1,0 +1,16 @@
+{
+  "name": "Bigos Burgers",
+  "short_name": "Bigos",
+  "description": "Meniul BIGOS, jocuri și lista ta. Zâmbește, Bigos te iubește!",
+  "lang": "ro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffc72c",
+  "theme_color": "#ffc72c",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

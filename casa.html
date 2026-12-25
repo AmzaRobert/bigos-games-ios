@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Casa BIGOS · verificare coduri</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+main{max-width:440px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:18px}
+label{display:block;font-weight:800;margin:10px 0 6px}
+input{width:100%;box-sizing:border-box;min-height:56px;border-radius:14px;border:2px solid #e8dcc5;padding:0 14px;font:700 24px Oswald,sans-serif;letter-spacing:3px;text-transform:uppercase;background:#fffdf7}
+#pin{letter-spacing:6px}
+button{width:100%;margin-top:16px}
+#out{margin-top:16px;border-radius:18px;padding:16px;text-align:center;font:700 22px/1.3 Oswald,sans-serif;text-transform:uppercase}
+#out.ok{background:#1f9d55;color:#fff}
+#out.no{background:var(--red);color:#fff}
+#out small{display:block;font:700 14px Nunito,sans-serif;text-transform:none;margin-top:4px}
+</style>
+</head>
+<body class="nonav">
+<header class="bar"><div class="ttl">Casa BIGOS<small>Verificare coduri (jackpot și recompense)</small></div><img class="lg" src="assets/logo.png" alt="BIGOS"></header>
+<main>
+<form class="card" id="f">
+<label for="code">Codul clientului</label>
+<input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required>
+<label for="pin">PIN-ul casei</label>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+<button class="pill r" id="go">Verifică și folosește codul</button>
+<div id="out" hidden></div>
+</form>
+<p style="font-size:13px;color:var(--mut);text-align:center;margin-top:14px">Un cod valid se marchează imediat ca folosit și nu mai poate fi folosit a doua oară.</p>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+const $=i=>document.getElementById(i),C=window.BIGOS_CFG||{};
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:false}});
+try{$('pin').value=sessionStorage.getItem('bigos-casa-pin')||''}catch(e){}
+function show(ok,t,s){const o=$('out');o.className=ok?'ok':'no';o.innerHTML=t+(s?'<small>'+s+'</small>':'');o.hidden=false}
+$('f').onsubmit=async e=>{
+ e.preventDefault();const b=$('go');b.disabled=true;b.textContent='Se verifică…';$('out').hidden=true;
+ try{
+  const {data,error}=await sb.rpc('redeem_voucher',{v_code:$('code').value,v_pin:$('pin').value});
+  if(error)throw error;
+  try{sessionStorage.setItem('bigos-casa-pin',$('pin').value)}catch(e){}
+  if(data.ok)show(true,'✓ Valid: '+data.prize,'Câștigat pe '+new Date(data.created_at).toLocaleString('ro-RO')+'. Codul e acum folosit.');
+  else if(data.reason==='expired')show(false,'Cod expirat','Codul era valabil 48 de ore și a expirat pe '+new Date(data.expired_at).toLocaleString('ro-RO')+'.');
+  else if(data.reason==='used')show(false,'Cod deja folosit','Folosit pe '+new Date(data.redeemed_at).toLocaleString('ro-RO'));
+  else show(false,'Cod inexistent','Verifică literele și cifrele.');
+  $('code').value='';
+ }catch(err){show(false,/bad_pin/.test(err.message||'')?'PIN greșit':'Eroare de conexiune',/bad_pin/.test(err.message||'')?'Sau PIN-ul casei nu e setat încă.':'Încearcă din nou.')}
+ b.disabled=false;b.textContent='Verifică și folosește codul';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc72c">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bigos">
+<title>BIGOS CASINO</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+html,body{background:#12061f}
+body{background:radial-gradient(ellipse 90% 45% at 50% 34%,rgba(255,190,60,.35),transparent 70%),radial-gradient(ellipse at 50% 0,#4a1a6e 0,#22093a 45%,#12061f 80%) fixed;color:#fff;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 14%,#ffe9a0,transparent),radial-gradient(1px 1px at 88% 26%,#fff,transparent),radial-gradient(1px 1px at 52% 4%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 44%,#ffe9a0,transparent),radial-gradient(1px 1px at 94% 52%,#fff,transparent),radial-gradient(1px 1px at 22% 60%,#fff,transparent);animation:tw 3s ease-in-out infinite alternate;opacity:.8}
+@keyframes tw{to{opacity:.35}}
+.bar{background:linear-gradient(180deg,#ffd54a,#ffb300);box-shadow:0 3px 0 #a86f00,0 8px 24px rgba(0,0,0,.45)}
+main{position:relative;padding:14px 12px calc(env(safe-area-inset-bottom) + 30px);max-width:520px;margin:0 auto}
+/* sold */
+.bal{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#3a1452,#22093a);border:2px solid #f5c542;border-radius:999px;padding:6px 18px 6px 6px;margin:0 auto 14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.4)}
+.bal img{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.bal b{display:block;font:700 28px/1 Oswald,sans-serif;background:linear-gradient(180deg,#fff6c8,#ffd23f 55%,#e09200);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal span{font-size:12px;color:#e8cff7;font-weight:800}
+.bal .cost{margin-left:auto;text-align:right}
+.bal .cost b{font-size:22px}
+/* aparatul */
+.mach{position:relative;perspective:700px;margin-top:62px;padding:14px;border-radius:30px;background:linear-gradient(180deg,#fff3b0 0,#f7c531 12%,#c98a06 50%,#f2be2e 85%,#8a5a00 100%);box-shadow:0 0 0 3px #6b4400,0 14px 0 #4d3000,0 24px 50px rgba(0,0,0,.6),0 0 60px rgba(255,190,40,.35)}
+.mach::before{content:"";position:absolute;inset:6px;border-radius:24px;border:2px solid rgba(255,250,220,.55);pointer-events:none}
+.crown{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:88%;height:92px;border-radius:46px 46px 18px 18px;background:linear-gradient(180deg,#e02a1b,#9e1209);box-shadow:0 0 0 4px #f5c542,0 0 0 7px #6b4400,0 10px 20px rgba(0,0,0,.45);display:grid;place-items:center;z-index:3}
+.crown .lights{position:absolute;inset:7px;border-radius:40px 40px 12px 12px;background:radial-gradient(circle,#fff6b0 0 3px,#ffb300 4px,transparent 5.5px) 0 0/18px 18px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:6px;animation:chase .6s steps(2) infinite}
+@keyframes chase{50%{background-position:9px 0;filter:brightness(1.5)}}
+.crown .t{display:flex;align-items:center;gap:8px;font:700 30px/1 Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(180deg,#fffbe0 0,#ffe066 45%,#f0a000 55%,#ffd84a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a0a04) drop-shadow(0 0 10px rgba(255,200,60,.6))}
+.crown img{width:62px;height:62px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));-webkit-background-clip:initial}
+.cab{position:relative;background:linear-gradient(180deg,#b5160c,#7d0d06);border-radius:20px;padding:12px 26px 14px;box-shadow:inset 0 3px 8px rgba(0,0,0,.5),inset 0 -2px 0 rgba(255,255,255,.08)}
+.side{position:absolute;top:10px;bottom:10px;width:14px;border-radius:8px;background:radial-gradient(circle,#fff6b0 0 3px,#ffb300 4px,transparent 5px) 50% 0/14px 18px #5a0a04;animation:chase2 .8s steps(2) infinite}
+.side.l{left:6px}.side.r{right:6px;animation-delay:.4s}
+@keyframes chase2{50%{background-position:50% 9px;filter:brightness(1.6)}}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:14px;overflow:hidden;border:4px solid #f5c542;box-shadow:0 0 0 2px #6b4400,inset 0 0 0 2px rgba(0,0,0,.2)}
+.reel{position:relative;height:228px;overflow:hidden;background:linear-gradient(90deg,#e8dcc4,#fffdf6 18%,#fffdf6 82%,#e8dcc4)}
+.reel+.reel{border-left:3px solid #d4a017;box-shadow:inset 2px 0 0 #fff3c0}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(40,10,0,.55),rgba(40,10,0,0) 26%,rgba(40,10,0,0) 74%,rgba(40,10,0,.55))}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.sym{height:76px;display:grid;place-items:center;padding:6px 8px}
+.sym img{max-width:100%;max-height:64px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(60,30,0,.3))}
+.reel .glow{position:absolute;left:0;right:0;top:76px;height:76px;pointer-events:none;opacity:0;transition:.2s;box-shadow:inset 0 0 0 3px #ffd23f,inset 0 0 22px rgba(255,190,0,.8)}
+.reel.hit .glow{opacity:1;animation:hg .35s steps(2) infinite}
+@keyframes hg{50%{box-shadow:inset 0 0 0 3px #fff,inset 0 0 30px rgba(255,220,80,1)}}
+.line{position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,rgba(218,41,28,.55) 8%,rgba(218,41,28,.55) 92%,transparent);pointer-events:none;z-index:2}
+.mach.win .line{background:#ffd23f;box-shadow:0 0 10px #ffd23f,0 0 24px #ff9e00;height:4px}
+.arw{position:absolute;top:50%;width:0;height:0;margin-top:-11px;border:11px solid transparent;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.arw.l{left:4px;border-left:14px solid #ffd23f;border-right:0}
+.arw.r{right:4px;border-right:14px solid #ffd23f;border-left:0}
+.wbox{margin:12px auto 0;width:78%;min-height:38px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(180deg,#2a0b3d,#12061f);border:2px solid #f5c542;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);font:700 18px/1 Oswald,sans-serif;text-transform:uppercase;color:#ffe07a;letter-spacing:.5px;text-align:center;padding:4px 12px}
+.wbox.good{color:#fff;background:linear-gradient(180deg,#ffcf33,#f08a00);border-color:#fff3b0;text-shadow:0 2px 0 #9e4b00;animation:pulse .5s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.06)}}
+/* butonul */
+.spinw{display:grid;place-items:center;margin-top:14px}
+#spin{position:relative;width:78%;min-height:74px;border:0;border-radius:24px;cursor:pointer;background:linear-gradient(180deg,#fff7c2 0,#ffd23f 22%,#f5a700 70%,#d98a00 100%);box-shadow:0 8px 0 #8a5500,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 #fff;color:#7a3a00;font:700 34px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:2px;text-shadow:0 2px 0 #ffe9a0;transition:transform .08s,box-shadow .08s}
+#spin small{display:block;font:800 13px Nunito,sans-serif;letter-spacing:0;text-transform:none;color:#8a4a00;margin-top:3px}
+#spin:active:not([disabled]){transform:translateY(6px);box-shadow:0 2px 0 #8a5500,0 4px 10px rgba(0,0,0,.5),inset 0 2px 0 #fff}
+#spin[disabled]{filter:grayscale(.6) brightness(.8)}
+#spin:not([disabled])::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%) -200% 0/200% 100% no-repeat;animation:shine 2.4s ease-in-out infinite}
+@keyframes shine{60%,100%{background-position:200% 0}}
+/* baza cu mâncare și monede */
+.mach{z-index:1}
+.base{position:relative;height:60px;margin:-4px 14px 0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#6b4400,#3d2600);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.bar .back{color:var(--ink)}
+.pile{position:absolute;bottom:14px;z-index:2;display:flex;align-items:flex-end;pointer-events:none}
+.pile img{filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.pile.l{left:-10px}.pile.r{right:-10px;flex-direction:row-reverse}
+.pile .c{width:34px;margin-left:-14px}
+.pile .f{width:70px;margin-left:-10px}
+.mach.win .reel{animation:none}
+.bulbs{display:none}
+#msg{display:none}
+/* carduri */
+.card{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:14px 16px;margin-top:16px}
+.card h3{margin:0 0 8px;font:700 19px Oswald,sans-serif;text-transform:uppercase}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+.pt .i{display:flex;gap:3px}
+.pt .i img{width:30px;height:30px;object-fit:contain}
+.pt b{font:700 17px Oswald,sans-serif;text-align:right}
+.pt b.j{color:var(--red)}
+.pt .any{font-weight:800;font-size:14px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut);margin:10px 0 0}
+.need{text-align:center}
+.need img{width:80px}
+.need p{margin:8px 0 14px}
+.vc{display:flex;align-items:center;gap:12px;border:2px dashed var(--red);border-radius:16px;padding:10px 12px;margin-top:8px}
+.vc.used{border-color:#d8cbb0;opacity:.6}
+.vc b{font:700 26px/1 Oswald,sans-serif;letter-spacing:3px}
+.vc small{display:block;color:var(--mut);font-weight:800}
+.vc em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--red)}
+/* jackpot */
+.jp{position:fixed;inset:0;z-index:50;background:rgba(18,6,31,.55);display:grid;place-items:center;padding:20px}
+.jp[hidden]{display:none}
+.jp .box{position:relative;color:var(--ink);background:var(--y);border-radius:28px;padding:24px 20px;text-align:center;width:min(100%,360px);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.jp .box{box-shadow:0 0 0 4px #fff3b0,0 0 40px 14px rgba(255,140,0,.85),0 0 90px 30px rgba(255,60,0,.55)}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.jp img{width:120px;animation:spinz 2s ease-in-out infinite}
+@keyframes spinz{50%{transform:rotate(8deg) scale(1.06)}}
+.jp h2{font:700 38px/1.05 Oswald,sans-serif;text-transform:uppercase;color:var(--red);margin:8px 0}
+.jp .code{background:#fff;border-radius:16px;padding:12px;margin:12px 0;font:700 40px/1 Oswald,sans-serif;letter-spacing:6px}
+.jp p{margin:0 0 6px;font-weight:800}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+#fire{position:fixed;inset:0;pointer-events:none;z-index:49;width:100%;height:100%}
+.p3d{position:absolute;z-index:5;display:grid;place-items:center;pointer-events:none;transform-style:preserve-3d;animation:p3d 2.4s cubic-bezier(.3,1.3,.5,1) both}
+.p3d.big{animation:p3dbig 4s cubic-bezier(.3,1.3,.5,1) both}
+.p3d img{max-width:96%;max-height:96%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+@keyframes p3d{0%{transform:translateZ(0) rotateY(0) scale(1);opacity:0}8%{opacity:1}35%{transform:translateZ(160px) translateY(-14px) rotateY(360deg) scale(1.25)}70%{transform:translateZ(160px) translateY(-14px) rotateY(720deg) scale(1.25)}100%{transform:translateZ(0) rotateY(1080deg) scale(1);opacity:0}}
+@keyframes p3dbig{0%{transform:translateZ(0) rotateY(0) scale(1);opacity:0}6%{opacity:1}30%{transform:translateZ(240px) translateY(-30px) rotateY(540deg) rotateX(12deg) scale(1.5)}80%{transform:translateZ(240px) translateY(-30px) rotateY(1620deg) rotateX(-12deg) scale(1.5)}100%{transform:translateZ(0) rotateY(2160deg) scale(1);opacity:0}}
+body.onfire .mach{box-shadow:0 0 0 3px #6b4400,0 14px 0 #4d3000,0 0 40px 10px rgba(255,120,0,.85),0 0 90px 30px rgba(255,60,0,.5);animation:shake .12s linear infinite}
+body.onfire .reel img{filter:drop-shadow(0 0 10px #ff8a00) drop-shadow(0 0 22px #ff3c00) brightness(1.15)}
+@keyframes shake{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+@media (prefers-reduced-motion: reduce){.jp img,.crown .lights,.side,#spin::after{animation:none}}
+body.idle,body.idle *,body.idle::before,body.idle::after,body.idle *::before,body.idle *::after{animation-play-state:paused!important}
+</style>
+</head>
+<body class="nonav">
+<header class="bar">
+<a class="back" href="../../index.html#jocuri" aria-label="Înapoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="ttl">BIGOS CASINO<small>Încearcă-ți norocul!</small></div>
+<img class="lg" src="../../assets/logo.png" alt="BIGOS" style="width:46px;height:46px">
+</header>
+<main>
+<div class="bal"><img src="../../assets/logo.png" alt=""><div><b id="bal">–</b><span id="balL">punctele tale BIGOS</span></div><div class="cost"><b>5</b><span id="costL">puncte / învârtire</span></div></div>
+
+<div class="mach" id="mach">
+<div class="crown"><div class="lights"></div><div class="t">Bigos<img src="img/bigos.webp" alt="">Casino</div></div>
+<div class="cab">
+<div class="side l"></div><div class="side r"></div>
+<div class="reels"><div class="reel" id="r0"><div class="strip"></div><div class="glow"></div></div><div class="reel" id="r1"><div class="strip"></div><div class="glow"></div></div><div class="reel" id="r2"><div class="strip"></div><div class="glow"></div></div><div class="line"></div><i class="arw l"></i><i class="arw r"></i></div>
+<div class="wbox" id="win">Mult noroc!</div>
+<div class="spinw"><button id="spin" disabled>Învârte<small id="spinL">5 puncte</small></button></div>
+</div>
+</div>
+<div class="base">
+<div class="pile l"><img class="f" src="img/fries.webp" alt=""><img class="c" src="img/coin.webp" alt=""><img class="c" src="img/coin.webp" alt="" style="transform:rotate(-20deg)"><img class="c" src="img/coin.webp" alt=""></div>
+<div class="pile r"><img class="f" src="img/truffle.webp" alt=""><img class="c" src="img/coin.webp" alt=""><img class="c" src="img/coin.webp" alt="" style="transform:rotate(15deg)"><img class="c" src="img/coin.webp" alt=""></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+
+<div id="need" class="card need" hidden></div>
+
+<div class="card">
+<h3>Câștiguri</h3>
+<div class="pt" id="pt"></div>
+<p class="small" id="ptNote">Șansa la jackpot: 0,5% (1 la 200 de învârtiri). După un jackpot, următorul se poate câștiga abia peste 30 de zile. Punctele nu au valoare în bani; se câștigă jucând în aplicație și se folosesc la Recompense.</p>
+<p class="small" style="margin-bottom:0"><a href="../../regulament.html" style="color:inherit;font-weight:800">Regulamentul oficial BIGOS CASINO</a> · Apple și Google nu sunt sponsori și nu sunt implicați în niciun fel în acest joc.</p>
+</div>
+
+<div class="card" id="ptsCard"><h3>Ce faci cu punctele?</h3><p class="small" style="margin:0 0 12px">La Recompense găsești oferte BIGOS și produse pe care le iei cu puncte.</p><a class="pill r" href="../../index.html#recompense" style="width:100%">Vezi recompensele</a></div>
+</main>
+
+<div class="jp" id="jp" hidden><div class="box">
+<img src="img/bigos.webp" alt="">
+<h2>Jackpot!</h2>
+<p>Codul tău:</p>
+<div class="code" id="jpCode">——</div>
+<div id="jpTm" style="margin:-2px 0 10px"></div>
+<p>Du-te cu acest cod la casa de marcat.<br><small style="font-weight:700">Codul e valabil 48 de ore.</small></p>
+<p style="font-size:13px;font-weight:700">Îl găsești oricând la Recompense → „Codurile mele”.</p>
+<button class="pill r" id="jpOk" style="width:100%;margin-top:10px">Am înțeles</button>
+</div></div>
+<canvas id="fire" hidden></canvas>
+<canvas id="cf"></canvas>
+
+<script src="../../version.js"></script>
+<script src="../../config.js"></script>
+<script src="../../store.js"></script>
+<script src="../../vendor/supabase.js"></script>
+<script src="../../sfx.js"></script>
+<script src="../../timer.js"></script>
+<script src="slot.js"></script>
+<script>
+// baterie: luminițele și strălucirile se opresc după 20 s fără atingere și pornesc la loc la prima atingere (aspectul și regulile jocului rămân)
+(()=>{let t;const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),20000)};
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});wake()})();
+</script>
+</body>
+</html>

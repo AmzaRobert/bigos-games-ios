@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc72c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bigos">
+
+<title>Bigos Burgers</title>
+<link rel="stylesheet" href="styles.css?v=1.9.56">
+<style>
+.view[hidden]{display:none}
+/* carusel */
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:16px 16px 4px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;border-radius:28px;overflow:hidden;position:relative;min-height:360px;text-decoration:none;display:grid;align-content:end;padding:22px;box-shadow:var(--sh)}
+.slide h2{font-size:clamp(36px,10vw,54px);text-transform:uppercase;line-height:1.12;position:relative;z-index:1}
+.slide p{margin:6px 0 14px;font-weight:800;position:relative;z-index:1}
+.slide .pill{position:relative;z-index:1;justify-self:start}
+.slide img{position:absolute;filter:drop-shadow(0 12px 12px rgba(0,0,0,.35))}
+.s1{background:radial-gradient(circle at 80% 25%,#ffe58f,var(--y) 60%)}
+.s1 .b{width:50%;right:-2%;top:4%;transform:rotate(10deg)}
+.s1 .m{width:42%;left:6%;top:6%;transform:rotate(-14deg)}
+.s1 h2{color:var(--red)}
+.s2{background:#160b04;color:#fff;cursor:pointer}
+.s2 h2{color:var(--y)}
+.s2 .ph2{position:absolute;inset:0;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.s2 .ph2 img{position:static;width:100%;height:100%;object-fit:cover;filter:none}
+.s2 .ph2 img:first-child{grid-row:1/3}
+.s2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,11,4,0) 22%,rgba(22,11,4,.55) 52%,rgba(22,11,4,.94) 82%)}
+.s2>*:not(.ph2){position:relative;z-index:2}
+.s2 .tag{position:absolute;right:16px;top:16px;background:var(--red);color:#fff;font:700 15px Oswald,sans-serif;padding:6px 12px;border-radius:10px;transform:rotate(4deg);z-index:3;text-transform:uppercase}
+.s3{background:#1d1035;color:#fff}
+.s3 h2{color:var(--y)}
+.s3 .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.s3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,16,53,0) 30%,rgba(29,16,53,.92) 80%)}
+.s3>*:not(.fb){position:relative;z-index:2}
+.s3 .tag{position:absolute;right:16px;top:16px;background:var(--red);color:#fff;font:700 15px Oswald,sans-serif;padding:6px 12px;border-radius:10px;transform:rotate(4deg);z-index:3;text-transform:uppercase}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}
+.dots button{width:10px;height:10px;border-radius:999px;background:#d8c7a4;transition:width .25s,background .25s}
+.dots button[aria-current=true]{width:34px;background:var(--red)}
+/* scurtături */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.q{background:#fff;border-radius:22px;padding:14px 8px 12px;text-align:center;box-shadow:var(--sh);display:grid;justify-items:center;gap:8px;font-weight:800;font-size:15px;line-height:1.15;text-decoration:none}
+.q .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--y3)}
+.q .ic img{width:48px;height:48px;object-fit:contain}
+.q .ic svg{width:34px;height:34px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* carduri promo */
+.promo{display:block;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--sh);text-decoration:none;margin-bottom:16px}
+.promo .art{height:190px;position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 0 42%,var(--y2) 42%)}
+.promo .art .big{position:absolute;left:18px;top:14px;font:700 50px/1.12 Oswald,sans-serif;color:var(--red);text-transform:uppercase;max-width:58%}
+.promo .art .big small{display:block;font-size:22px;line-height:1.2;margin-top:6px;color:var(--ink)}
+.promo .art img{position:absolute;filter:drop-shadow(0 8px 8px rgba(110,60,0,.3))}
+.promo .badge{position:absolute;left:18px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.promo .tx{padding:16px 18px 18px}
+.promo h3{font-size:24px}
+.promo .tx p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.promo.soon{opacity:.75}
+/* listă jocuri */
+.glist{display:grid;gap:14px;margin-top:14px}
+.gc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:22px;padding:12px;box-shadow:var(--sh);text-decoration:none}
+.gc .th{aspect-ratio:1;border-radius:16px;background:var(--y);display:grid;place-items:center;overflow:hidden}
+.gc .th img{width:84%}
+.gc h3{font-size:22px}
+.gc p{margin:2px 0 8px;color:var(--mut);font-size:14px}
+.gc .meta{display:flex;gap:6px;flex-wrap:wrap}
+.gc .meta span{font-size:12px;font-weight:800;background:var(--y3);border-radius:999px;padding:3px 10px}
+.gwin{display:flex;gap:7px;align-items:flex-start;margin-top:9px;padding-top:8px;border-top:1px dashed #eadfc4;font-size:13px;line-height:1.3;color:var(--ink)}
+.gwin svg{flex:none;width:17px;height:17px;fill:var(--y);stroke:#c98a00;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;margin-top:-1px}
+.gwin b{font-weight:800}
+.gwin.c svg{fill:#d9f2df;stroke:#1f8a3c}
+.gc.soon .th{background:#efe6d2}.gc.soon .th img{filter:grayscale(1);opacity:.4;width:64%}
+/* scoruri */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--sh)}
+.st b{display:block;font:700 44px/1.05 Oswald,sans-serif;background:linear-gradient(135deg,#ffb020,#ff6a00 50%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{color:var(--mut);font-size:14px;font-weight:800}
+.st.big{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px}
+.st.big b{background:linear-gradient(135deg,#ffe066,#ffc72c 40%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:56px}
+.st.big img{width:64px;height:64px}
+.bars{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--sh);margin-top:12px;display:grid;gap:12px}
+.br{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.br div{height:16px;border-radius:999px;background:#fbe3ad;box-shadow:inset 0 1px 2px rgba(120,60,0,.18);overflow:hidden}
+.br div i{display:block;height:100%;border-radius:999px;min-width:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.br div i.z{min-width:0}
+.br>span:last-child{font:700 20px/1 Oswald,sans-serif;text-align:end}
+.empty{text-align:center;color:var(--mut);padding:10px 0}
+/* mai mult */
+.menu{background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.menu button,.menu a{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 18px;text-align:left;text-decoration:none;border-bottom:1px solid var(--line);font-weight:800}
+.menu > :last-child{border-bottom:0}
+.menu svg{width:24px;height:24px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.menu span{flex:1}
+.menu em{font-style:normal;color:var(--mut);font-weight:600;font-size:14px}
+.about{text-align:center;margin:26px 0 10px;color:var(--mut);font-size:14px}
+.about img{width:110px;margin:0 auto 10px}
+
+/* meniu */
+.rinfo{background:#fff;color:var(--ink);border-radius:20px;padding:6px 14px 12px;display:grid;gap:10px;margin-top:16px;box-shadow:0 2px 12px rgba(80,45,0,.08);border:1px solid #f3ead6}
+.rloc{display:flex;align-items:center;gap:12px;text-decoration:none;padding:4px 0 12px;border-bottom:1px solid #f3ead6;color:inherit}
+.rloc:active{opacity:.7}
+.rlg{width:46px;height:46px;border-radius:14px;background:var(--y3);display:grid;place-items:center;flex:none}
+.rlg img{width:38px;height:38px}
+.rtx{flex:1;display:grid;gap:1px}
+.rinfo .rst{background:none;padding:0;margin:0;display:flex;gap:7px;font:700 17px/1.25 Nunito,sans-serif}
+.rinfo .rst i{width:9px;height:9px;box-shadow:0 0 0 3px rgba(46,158,91,.16)}
+.rinfo .rst b{color:#1f7a45;font-weight:800}.rinfo .rst span{color:var(--ink);font-weight:800}
+.rinfo .rst.soon b{color:#b35f00}.rinfo .rst.off b{color:var(--red2)}
+.raddr{color:#5f5246;font-size:14px;font-weight:600;line-height:1.3}
+.rhrs{color:#6f6152;font-size:12.5px;font-weight:700}
+.rinfo .ract .pill{min-height:44px;box-shadow:none;border:1.5px solid #eadfca;background:#fff}.rinfo .ract .pill.w{font-size:15px!important}
+.chev{width:22px;height:22px;flex:none;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ract{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ract .pill{min-height:48px;font-size:16px;padding:0 12px}
+.mchips{position:sticky;top:calc(env(safe-area-inset-top) + 74px);z-index:15;background:var(--bg);padding:10px 16px 8px;margin:14px -16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;box-shadow:0 6px 10px -8px rgba(80,45,0,.25)}
+.mchips::-webkit-scrollbar{display:none}
+.mchips .chip{min-height:40px;padding:0 16px}
+.msearch{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:0 16px;box-shadow:var(--sh);margin-top:14px}
+.msearch svg{width:20px;height:20px;flex:none;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round}
+.msearch input{flex:1;border:0;background:none;font:600 16px Nunito,sans-serif;min-height:50px;outline:none;color:var(--ink)}
+.mquick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:2px 16px}
+.mquick::-webkit-scrollbar{display:none}
+.mquick button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:0;background:#fff;box-shadow:var(--sh);font:800 14px Nunito,sans-serif;color:var(--ink)}
+.mquick button .qi{width:26px;height:26px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}
+.mquick button .qi svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mquick button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.mquick button[aria-pressed=true] .qi{background:var(--y)}
+.mquick button[aria-pressed=true]::after{content:"×";font-size:18px;line-height:1;margin-left:2px}
+.mfres{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 -8px;padding:12px 14px;background:#fff;border-radius:16px;box-shadow:var(--sh)}
+.mfres b{font:600 18px Oswald,sans-serif;text-transform:uppercase;display:block}
+.mfres span{color:var(--mut);font-weight:700;font-size:13px}
+.mfres button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:none;font:800 14px Nunito,sans-serif;color:var(--ink)}
+.mnone{text-align:center;padding:26px 10px}
+.mnone p{color:var(--mut);font-weight:700;margin:0 0 12px}
+.msec{scroll-margin-top:150px}
+.msec h2{font-size:28px;text-transform:uppercase;margin:26px 0 12px}
+.msec.best h2{margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.msec.best h2::before{content:"";width:26px;height:26px;flex:none;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.msec .msub{margin:0 0 12px;color:var(--mut);font-weight:800;font-size:14px}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px;box-shadow:var(--sh);margin-bottom:12px;width:100%;text-align:left}
+.mi:active{transform:scale(.99)}
+.mi h3{font-size:19px;line-height:1.2}
+.mname{font:inherit;color:inherit;text-transform:inherit;text-align:left;padding:0;background:none;letter-spacing:inherit}
+.mname:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1.ttl{margin:0}
+body{touch-action:manipulation}
+/* fără internet */
+.offb{position:sticky;top:calc(env(safe-area-inset-top) + 74px);z-index:19;display:flex;align-items:center;gap:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);background:#27160a;color:#fff;font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.offb[hidden]{display:none}
+.offb svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--y);stroke-width:2.4;stroke-linecap:round}
+.rwarn{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:#fff;border:2px solid #f0c9a0;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.rwarn svg{width:28px;height:28px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round}
+.rwarn b{display:block;font-size:15px}.rwarn span{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.rwarn .pill{grid-column:1/-1;min-height:44px}
+/* cum câștigi puncte */
+.howp{background:#fff;border-radius:20px;box-shadow:var(--sh);margin:10px 0 4px;overflow:hidden}
+.howp summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 16px;font:700 17px Oswald,sans-serif;text-transform:uppercase;cursor:pointer}
+.howp summary::-webkit-details-marker{display:none}
+.howp summary svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.howp summary .chv{margin-left:auto;transition:transform .2s;stroke:var(--ink)}
+.howp[open] summary .chv{transform:rotate(180deg)}
+.howp ul{list-style:none;margin:0;padding:0 16px 6px;display:grid;gap:8px}
+.howp li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 10px}
+.howp li img{width:44px;height:44px;object-fit:contain}
+.howp li b{display:block;font-size:15px}.howp li span{display:block;color:var(--mut);font-size:13px;font-weight:700;line-height:1.35}
+.howp .ok{margin:6px 16px 14px;padding:10px 12px;border-radius:14px;background:#e9f7ef;color:#16613a;font-size:13.5px;font-weight:800;line-height:1.4}
+/* fișa produsului: merge bine cu, alergii */
+.pair{margin-top:20px}
+.pair h3{margin:0 0 10px}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pc{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px 8px 10px;text-align:left;display:grid;gap:4px}
+.pc .t{width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--y3);display:grid;place-items:center}
+.pc .t img{width:100%;height:100%;object-fit:cover}
+.pc .t .ic2{width:70%;height:70%}
+.pc b{font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc small{font:700 14px Oswald,sans-serif;color:var(--red)}
+.pc .add{width:36px;height:36px;right:4px;bottom:auto;top:4px;border-width:2px}
+.pc .add svg{width:16px;height:16px}
+.allg{display:flex;gap:10px;align-items:flex-start;margin-top:16px;background:#fff7e0;border:1px solid #f1d58a;border-radius:16px;padding:11px 12px;font-size:13.5px;line-height:1.4;font-weight:700;color:#5c4a2e}
+.allg svg{width:22px;height:22px;flex:none;fill:none;stroke:#b35f00;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.allg a{color:var(--red2);font-weight:900;white-space:nowrap}
+.walw{margin:0;background:#fff1ee;border-radius:12px;padding:8px 10px;color:#a3130b;font-size:13.5px;font-weight:700;line-height:1.35}
+.walw b{font-weight:900}
+.mi p{margin:4px 0 8px;color:var(--mut);font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi .pr{display:inline-flex;align-items:center;gap:8px}
+.mi .pr b{font:700 20px/1.1 Oswald,sans-serif;color:var(--red)}
+.mi .pr span{font-size:12px;font-weight:800;color:var(--mut)}
+.mi .ph{width:112px;height:112px;border-radius:18px;overflow:hidden;background:var(--y3);position:relative}
+.mi .ph img{width:100%;height:100%;object-fit:cover}
+.mi .ph i{position:absolute;inset:0;display:grid;place-items:center}
+.mi .ph i::before{content:'';width:54px;height:54px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 10px rgba(0,0,0,.18)}
+.tagp{display:inline-block;background:var(--y);color:var(--ink);font:800 11px/1 Nunito,sans-serif;padding:5px 9px;border-radius:999px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.mnote{color:var(--mut);font-size:13px;text-align:center;margin:18px 0 6px}
+/* fișă produs */
+.prod{position:fixed;inset:0;z-index:70;background:rgba(39,22,10,.55);display:grid;align-items:end}
+.prod[hidden]{display:none}
+.prod>div{background:#fff;border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;width:min(100%,620px);margin:0 auto;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.3,1.2,.5,1)}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+.prod .hero{position:relative;aspect-ratio:4/3;background:var(--y3)}
+.prod .hero img{width:100%;height:100%;object-fit:cover}
+.prod .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh)}
+.prod .x svg{width:20px;height:20px}
+.prod .bd{padding:18px 20px 0}
+.prod h2{font-size:30px;text-transform:uppercase}
+.prod .pp{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.prod .pp b{font:700 30px/1.1 Oswald,sans-serif;color:var(--red)}
+.prod .pp span{background:var(--y3);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.ing{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.ing li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.prod h3{font-size:20px;margin:20px 0 8px}
+.exl{border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.exl div{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.exl div:last-child{border-bottom:0}
+.exl b{color:var(--red);font-family:Oswald,sans-serif}
+.prod .cta{display:grid;gap:8px;margin-top:20px}
+.prod .cta small{text-align:center;color:var(--mut);font-size:12.5px}
+.hs{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hc{flex:0 0 160px;scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);text-align:left}
+.hc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hc div{padding:10px 12px 12px}
+.hc h3{font-size:16px;line-height:1.2}
+.hc b{font:700 17px Oswald,sans-serif;color:var(--red)}
+
+.ract{grid-template-columns:1fr 1fr 1fr!important}
+.ract .pill{gap:6px;font-size:15px!important}
+.slog{font-style:normal;color:var(--red);font-weight:800}
+.pill.dl{background:#fff;border:2px solid #e6dccb;box-shadow:0 3px 10px rgba(39,22,10,.08)}.pill.dl:active{transform:scale(.97)}.lg{height:22px;width:auto;max-width:88%;object-fit:contain;display:block}.lg.g{height:26px}.ordr .lg{height:20px}.ordr .lg.g{height:24px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}.dot.b{background:#34d186}.dot.g{background:#ffc244;box-shadow:0 0 0 2px #00a082}
+.cnt{background:var(--red);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font:800 12px Nunito,sans-serif;padding:0 6px}
+.call{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:13.5px;font-weight:700;text-decoration:none;min-height:36px}.call b{color:var(--ink);font-weight:800}.call svg{width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mi{position:relative}
+.add{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(160,30,10,.35);border:3px solid #fff}
+.add svg{width:20px;height:20px}
+.fav{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.fav::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.fav svg{position:relative;width:19px;height:19px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linejoin:round;transition:transform .2s}
+.fav.on svg{fill:var(--red)}
+.fav.pop svg{animation:favp .38s ease}
+@keyframes favp{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.prod .hero .fav{left:12px;right:auto;top:12px}
+.prod .hero .fav::before{width:44px;height:44px}
+.prod .hero .fav svg{width:22px;height:22px}
+.msec.favs h2{margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.msec.favs h2::before{content:"";width:26px;height:26px;flex:none;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 9 2.4C21 15 12 20.5 12 20.5z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 9 2.4C21 15 12 20.5 12 20.5z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.add.ok{background:#2e9e5b}
+.ic2{position:absolute;inset:0;display:grid;place-items:center;background:var(--c)}
+.ic2 svg{width:52%;height:52%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.tagp.nou{background:var(--red);color:#fff}
+.seg2{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.seg2 button{flex:1;min-width:84px;min-height:52px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:800;display:grid;line-height:1.1}
+.seg2 button small{font:700 15px Oswald,sans-serif;color:var(--red)}
+.seg2 button[aria-pressed=true]{border-color:var(--red);background:#fff2ee}
+.addrow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:20px}
+.step{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:999px;padding:4px}
+.step button{width:40px;height:40px;border-radius:50%;background:#fff;font:800 22px/1 Nunito,sans-serif;box-shadow:var(--sh)}
+.step b{min-width:28px;text-align:center;font:700 20px Oswald,sans-serif}
+.ordr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ordr .pill{min-height:46px;font-size:14px;padding:0 10px}
+.lbar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 10px + env(safe-area-inset-bottom));z-index:25;max-width:600px;margin:0 auto;background:var(--red);color:#fff;border-radius:18px;min-height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(160,30,10,.4);animation:up .3s}
+.lbar[hidden]{display:none}
+.lb1{font-weight:800}.lb2{font:700 20px Oswald,sans-serif;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:12px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 86px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:90;box-shadow:var(--sh);animation:up .25s;white-space:nowrap}
+.toast[hidden]{display:none}
+.lh{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px}
+.lh h2{font-size:30px;text-transform:uppercase}
+.lrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.lrow .t{width:56px;height:56px;border-radius:14px;overflow:hidden;position:relative;background:var(--y3)}
+.lrow .t img{width:100%;height:100%;object-fit:cover}
+.lrow h3{font-size:17px;line-height:1.2}
+.lrow small{color:var(--mut);font-weight:700}
+.lrow .r{display:grid;justify-items:end;gap:6px}
+.lrow .r b{font:700 17px Oswald,sans-serif;color:var(--red)}
+.lrow .step button{width:34px;height:34px;font-size:18px}
+.ltot{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font:700 22px Oswald,sans-serif;text-transform:uppercase}
+.ltot b{font-size:30px;color:var(--red)}
+.lfoot{padding:0 20px;display:grid;gap:10px}
+.lfoot p{margin:0;color:var(--mut);font-size:13.5px;text-align:center}
+.lup{margin:14px 16px 0;background:var(--y3);border:2px solid var(--y);border-radius:var(--r-l,20px);padding:12px 12px 6px;position:relative}
+.lup .uh{display:flex;align-items:center;gap:10px;padding:0 34px 8px 2px}
+.lup .uh i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none;color:var(--ink)}
+.lup .uh i svg{width:18px;height:18px}
+.lup h3{margin:0;font:700 19px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.lup .uh small{display:block;color:var(--mut);font-weight:700;font-size:13px;margin-top:2px}
+.lup .ux{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.lup .ux svg{width:16px;height:16px}
+.lsv{margin:14px 16px 0}
+.lsvb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px dashed var(--y);border-radius:var(--r-l,20px);padding:10px 12px;min-height:60px}
+.lsvb i,.lsvd i{width:38px;height:38px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none;color:var(--ink)}
+.lsvb i svg,.lsvd i svg{width:20px;height:20px}
+.lsvb b,.lsvd b{display:block;font:700 17px/1.15 Oswald,sans-serif;text-transform:uppercase}
+.lsvb small,.lsvd small{display:block;color:var(--mut);font-weight:700;font-size:12.5px;margin-top:2px}
+.lsvb>span{flex:1;min-width:0}
+.lsvd{display:flex;align-items:center;gap:12px;background:var(--y3);border:2px solid var(--y);border-radius:var(--r-l,20px);padding:10px 12px}
+.lsvd>span{flex:1;min-width:0}.lsvd b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsvd button{font-weight:800;font-size:13.5px;color:var(--red);min-height:44px;padding:0 4px;flex:none}
+.lsvf{background:#fff;border:2px solid var(--y);border-radius:var(--r-l,20px);padding:12px;display:grid;gap:10px}
+.lsvf label{font:700 17px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.lsvf input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:800 16px Nunito,sans-serif;color:var(--ink);background:var(--y3)}
+.lsvf input:focus-visible{outline:none;border-color:var(--red)}
+.lsvf .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lsvf .chips button{min-height:36px;padding:0 12px;border-radius:999px;background:var(--y3);border:1px solid var(--y2);font-weight:800;font-size:13px;color:var(--ink)}
+.lsvf .chips button[aria-pressed="true"]{background:var(--y);border-color:var(--y)}
+.lsvf .row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.lsvf .pill{min-height:46px;font-size:16px;padding:0 18px}
+.hgo{background:var(--y);border-radius:28px;padding:18px 14px 14px;margin:16px 0 4px;display:grid;gap:8px;box-shadow:var(--sh)}
+.hgo h2{font-size:30px;text-transform:uppercase;line-height:1.05;padding:0 4px}
+.hgp{margin:-4px 4px 4px;font-weight:800;font-size:14px;color:#5a3a12}
+.ga{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:20px;padding:10px 12px;min-height:72px}
+.gi{width:52px;height:52px;border-radius:16px;background:var(--y3);display:grid;place-items:center;flex:none;overflow:hidden}
+.gi img{width:44px;height:44px;object-fit:contain}
+.gi.gr{background:var(--red)}.gi.gr svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.gt{flex:1;min-width:0}.gt b{display:block;font:700 19px/1.15 Oswald,sans-serif;text-transform:uppercase;color:var(--ink)}
+.gt small{display:block;font-size:13.5px;line-height:1.3;font-weight:700;color:var(--mut);margin-top:2px}
+.ga .gch{width:22px;height:22px;flex:none;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hmh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hmh button{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:14px;color:var(--red);min-height:44px;padding:0 2px;flex:none}
+.hmh button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#hFest{margin-top:24px}
+.hsav[hidden]{display:none}
+.again .lsvf{padding:12px;border-width:2px}
+.again .asb{flex:none;display:grid;justify-items:center;gap:2px;min-width:52px;min-height:46px;padding:4px 6px;border-radius:14px;color:var(--ink);font-weight:800;font-size:11.5px;line-height:1}
+.again .asb i{width:30px;height:30px;border-radius:10px;background:var(--y3);border:1.5px solid var(--y2);display:grid;place-items:center}
+.again .asb svg{width:17px;height:17px}
+.again .asb:active i{background:var(--y)}
+.again .asv{margin:-4px 0 0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
+.again .asv i{width:22px;height:22px;border-radius:7px;background:var(--y);display:grid;place-items:center;flex:none;color:var(--ink)}
+.again .asv svg{width:13px;height:13px}
+.again .asv span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.again .asv b{color:var(--ink)}
+.hsav .hoh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hsav .hoh small{font-weight:800;font-size:13px;color:var(--mut)}
+.hsav .sec{display:flex;align-items:center;gap:8px}
+.hsav .sec svg{width:24px;height:24px;flex:none;color:var(--red)}
+.svc{flex:none;width:min(78vw,268px);scroll-snap-align:start;background:#fff;border-radius:22px;box-shadow:var(--sh);border:2px solid var(--y2);padding:12px 14px 14px;display:grid;gap:10px;align-content:start}
+.svh{display:flex;align-items:center;gap:8px}
+.svh h3{flex:1;min-width:0;margin:0;font:700 19px/1.15 Oswald,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svx{width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mut)}
+.svx svg{width:16px;height:16px}
+.svx.sure{width:auto;border-radius:999px;padding:0 12px;background:var(--red);color:#fff;font-weight:800;font-size:13px;margin:-6px -6px -6px 0;min-height:34px;height:auto}
+.svt{display:flex;gap:6px}
+.svt .t{width:46px;height:46px;border-radius:14px;background:var(--y3);overflow:hidden;display:grid;place-items:center;flex:none}
+.svt .t img{width:100%;height:100%;object-fit:cover}.svt .t .ic2{width:100%;height:100%}
+.svt .more{font:700 16px/1 Oswald,sans-serif;color:var(--red2)}
+.svn{margin:0;color:var(--ink);font-size:13.5px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svf{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+.svf>div{flex:1;min-width:0}
+.svf b{display:block;font:700 20px/1.1 Oswald,sans-serif}
+.svf small{display:block;color:var(--mut);font-weight:800;font-size:12px}
+.svf .pill{flex:none;min-height:42px;padding:0 14px;font-size:15px}
+.urow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px dashed #ecd9a6}
+.urow .t{width:48px;height:48px;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.urow .t img{width:100%;height:100%;object-fit:cover}
+.urow .t .ic2{width:70%;height:70%}
+.urow b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow small{display:flex;gap:6px;align-items:center;font-weight:800;font-size:12.5px;color:var(--mut)}
+.urow small em{font:700 14px Oswald,sans-serif;font-style:normal;color:var(--red)}
+.urow .add{position:static;width:42px;height:42px;border-width:2px;box-shadow:0 3px 8px rgba(160,30,10,.3)}
+.lempty{text-align:center;padding:30px 20px;color:var(--mut)}
+.lempty img{width:120px;margin:0 auto 10px;opacity:.6}
+.rest{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:16px;margin-top:18px;display:grid;gap:12px}
+.rest .rt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.rest .rt img{width:52px;height:52px;border-radius:14px;background:var(--y);padding:4px}
+.rest h3{font-size:19px;text-transform:uppercase}
+.rest .rt p{margin:2px 0 0;color:var(--mut);font-size:14px;line-height:1.3}
+.hlocs{display:grid;border:1px solid #f3ead6;border-radius:16px;overflow:hidden}
+.hloc{display:flex;align-items:center;gap:6px;padding:10px 8px 10px 12px}
+.hloc+.hloc{border-top:1px solid #f3ead6}
+.hl{flex:1;display:grid;gap:1px;text-decoration:none;color:inherit}
+.hl:active{opacity:.7}
+.hl .rst{background:none;padding:0;font-size:15.5px;gap:7px}.hl .rst span{color:var(--ink);font-weight:800}
+.hl .rst i{width:9px;height:9px;box-shadow:0 0 0 3px rgba(46,158,91,.16)}
+.ha{color:#5f5246;font-size:13.5px;font-weight:600;line-height:1.3}
+.hh{color:#6f6152;font-size:12px;font-weight:700}
+.hi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--y3);color:var(--ink)}
+.hi:active{transform:scale(.94)}
+.hi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hcall{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.hcall:active{transform:scale(.98)}
+.hcall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rst.na i{background:#c9b99f;box-shadow:0 0 0 3px rgba(201,185,159,.2)!important;animation:none}.rst.na b{color:var(--ink)!important}
+.rseg{display:flex;gap:4px;background:#f7f0e1;border-radius:999px;padding:4px;margin-top:8px}
+.rseg[hidden]{display:none}
+.rseg button{flex:1;min-height:36px;border-radius:999px;font-weight:800;font-size:14px;color:var(--mut)}
+.rseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(80,45,0,.15)}
+.rst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.rst i{width:10px;height:10px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 4px rgba(46,158,91,.18);flex:none}
+.rst b{font-weight:800;color:#1f7a45}.rst span{color:var(--mut);font-weight:700}
+.rst.soon i{background:#f08a00;box-shadow:0 0 0 4px rgba(240,138,0,.2)}.rst.soon b{color:#b35f00}
+.rst.off i{background:var(--red);box-shadow:0 0 0 4px rgba(218,41,28,.15)}.rst.off b{color:var(--red2)}
+.rst.on i{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(46,158,91,0)}}
+.rbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rbt a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;font-weight:800;font-size:14.5px;text-decoration:none;background:var(--y3);border:2px solid var(--line);transition:transform .12s}
+.rbt a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.rbt a:active{transform:scale(.97)}
+.rbt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</head>
+<body>
+<header class="bar">
+<img class="lg" src="assets/logo.png" alt="BIGOS">
+<h1 class="ttl" id="ttl">Bigos Burgers<small>Zâmbește, Bigos te iubește!</small></h1>
+<button class="pts" id="ptsBtn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z"/></svg></i><span id="pts">0</span><span class="sr"> puncte BIGOS</span></button>
+</header>
+
+<div class="offb" id="offb" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg>Ești offline · meniul, lista și codurile salvate merg</div>
+<!-- ACASĂ -->
+<main class="view" id="v-acasa">
+<div class="wrap"><section class="hgo" id="hGo" aria-labelledby="hGoT">
+<h2 id="hGoT">Ce poftești azi?</h2>
+<p class="hgp">Tot ce poți face în aplicația BIGOS, pe scurt:</p>
+<button class="ga" data-go="meniu"><span class="gi"><img src="assets/burger.webp" alt=""></span><span class="gt"><b>Meniu și comandă</b><small>Prețuri și poze; comanzi prin Bolt Food sau Glovo</small></span><svg class="gch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="ga" data-go="jocuri"><span class="gi"><img src="assets/mozza.webp" alt=""></span><span class="gt"><b>Joacă și strângi puncte</b><small>X și 0, Flappy Burger, BIGOS CASINO, Tycoon</small></span><svg class="gch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="ga" data-go="recompense"><span class="gi gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14"/><path d="M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7c2.5 0 5 0 5-1.2C17 3.5 13.5 4 12 7z"/></svg></span><span class="gt"><b>Punctele devin burgeri</b><small>Schimbi punctele pe produse și arăți codul la casă</small></span><svg class="gch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</section>
+<div id="acctHome"></div>
+<section class="wal" id="hWal" aria-labelledby="hWalT" hidden></section>
+<button class="hpts" id="hPts" data-go="recompense"></button>
+<section class="again" id="again" aria-label="Comandă din nou" hidden></section>
+<section class="hsav" id="hSav" aria-labelledby="hSavT" hidden><div class="hoh"><h2 class="sec" id="hSavT"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>Comenzile mele</h2><small id="hSavN"></small></div><div class="hs" id="hSavs"></div></section>
+<section class="hfav" id="hFav" aria-labelledby="hFavT" hidden><div class="hoh"><h2 class="sec" id="hFavT">Favoritele tale</h2><button id="hFavAll">Vezi în meniu</button></div><div class="hs" id="hFavs"></div></section>
+<section class="hoff" id="hOff" aria-labelledby="hOffT" hidden><div class="hoh"><h2 class="sec" id="hOffT">Oferte BIGOS</h2><button data-go="recompense">Vezi toate</button></div><div class="hor" id="hOffers"></div></section>
+
+
+
+<section class="rest" aria-label="Restaurantele BIGOS">
+<div class="rt"><img src="assets/logo.png" alt=""><div><h3>Restaurantele BIGOS</h3><p>Craiova · 2 locații</p></div></div>
+<div class="hlocs" id="hLocs"></div>
+<a class="hcall" id="hCall" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Sună la BIGOS</a>
+</section>
+
+<div class="hoh hmh"><h2 class="sec">Din meniul BIGOS</h2><button id="hSub30">Sub 30 lei<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="hs" id="popular"></div>
+<section class="fest" id="hFest" aria-labelledby="hFestT" hidden></section>
+
+
+</div>
+</main>
+
+<!-- MENIU -->
+<main class="view" id="v-meniu" hidden>
+<div class="wrap">
+<div class="rinfo">
+<div class="rseg" id="rSeg" role="group" aria-label="Alege locația"></div>
+<a class="rloc" id="rMap" href="#" target="_blank" rel="noopener">
+<span class="rlg"><img src="assets/logo.png" alt=""></span>
+<span class="rtx"><span class="rst" id="mSt"><i></i><b></b><span></span></span><span class="raddr" id="rAddr"></span><span class="rhrs" id="rHours"></span></span>
+<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+<div class="ract"><button class="pill dl" data-open="bolt" aria-label="Comandă pe Bolt Food"><img class="lg" src="assets/bolt.png" alt="Bolt Food"></button><button class="pill dl" data-open="glovo" aria-label="Comandă pe Glovo"><img class="lg g" src="assets/glovo.png" alt="Glovo"></button><button class="pill w" id="openList">Lista <span class="cnt" id="lcnt">0</span></button></div>
+<a class="call" id="rCall" href="#">Sună la restaurant</a>
+</div>
+<label class="msearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" type="search" placeholder="Caută în meniu" autocomplete="off"></label>
+<div class="mquick" id="mquick" role="group" aria-label="Filtre rapide"></div>
+<nav class="mchips" id="mchips" aria-label="Categorii meniu"></nav>
+<div id="mlist"></div>
+<p class="mnote" id="mnote" style="margin-bottom:90px"></p>
+</div>
+</main>
+
+<!-- JOCURI -->
+<main class="view" id="v-jocuri" hidden>
+<div class="wrap">
+<h2 class="sec">Jocuri</h2>
+<div class="chips" id="chips">
+<button class="chip" aria-pressed="true" data-f="toate">Toate</button>
+<button class="chip" aria-pressed="false" data-f="1">1 jucător</button>
+<button class="chip" aria-pressed="false" data-f="2">2 jucători</button>
+<button class="chip" aria-pressed="false" data-f="cpu">Contra calculatorului</button>
+<button class="chip" aria-pressed="false" data-f="soon">În curând</button>
+</div>
+<div class="glist" id="glist"></div>
+</div>
+</main>
+
+<!-- RECOMPENSE -->
+<main class="view" id="v-recompense" hidden>
+<div class="wrap">
+<div class="rbal"><img src="assets/logo.png" alt=""><div><b id="rPts">0</b><span>punctele tale BIGOS</span></div><button class="pill w" data-go="scoruri">Scoruri</button></div>
+<details class="howp" id="howP"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Cum câștigi puncte<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<ul>
+<li><img src="assets/mozza.webp" alt=""><div><b>X și 0 · 15 puncte când bați calculatorul</b><span>Egalul, înfrângerea și jocul în doi nu dau puncte</span></div></li>
+<li><img src="assets/flappy.webp" alt="" style="border-radius:10px;object-fit:cover"><div><b>Flappy Burger · 2 puncte pe cartof</b><span>Pentru fiecare cartof pai pe lângă care treci</span></div></li>
+<li><img src="assets/logo.png" alt=""><div><b>BIGOS CASINO · 5 puncte o învârtire</b><span>Punctele câștigate la casino se adună la ale tale</span></div></li>
+</ul>
+<p class="ok">✓ Punctele tale nu expiră. Codurile primite pe recompense sunt valabile 48 de ore și merg o singură dată, la casa BIGOS.</p>
+</details>
+<h2 class="sec">Oferte și recompense</h2>
+<div id="rList" class="rlist"></div>
+<div id="rMine" hidden><h2 class="sec">Codurile mele</h2><div id="rCodes"></div><p class="rnote">Arată codul la casă, în restaurantul BIGOS. Fiecare cod e valabil 48 de ore și merge o singură dată.</p></div>
+</div>
+</main>
+<div class="sheet" id="rCode" hidden><div class="sh" style="text-align:center"><h2 style="margin:0 0 6px">Codul tău</h2><p id="rCodeT" style="margin:0 0 10px;font-weight:800"></p><div class="rcode" id="rCodeV">——</div><div id="rCodeTm" style="margin-top:10px"></div><p style="font-size:14px;margin:10px 0 16px">Arată codul la casă, în BIGOS, în 48 de ore. Îl găsești oricând la „Codurile mele”.</p><div style="display:grid;gap:10px"><button class="pill o" id="rCodeFull" data-full="">Arată pe tot ecranul</button><button class="pill r" id="rCodeOk">Gata</button></div></div></div>
+
+<!-- SCORURI -->
+<main class="view" id="v-scoruri" hidden>
+<div class="wrap">
+<h2 class="sec">Scorurile mele</h2>
+<div class="stats" id="stats"></div>
+<div class="bars" id="bars"></div>
+</div>
+</main>
+
+<!-- MAI MULT -->
+<main class="view" id="v-mai" hidden>
+<div class="wrap">
+<h2 class="sec">Mai mult</h2>
+<div id="acctCard"></div>
+<div class="menu">
+<button id="onbOpen"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg><span>Cum funcționează aplicația</span></button>
+<button id="ver"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Ce e nou</span><em id="verTx"></em></button>
+<button id="resetAll"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Șterge scorurile</span></button>
+</div>
+<div class="about"><img src="assets/logo.png" alt=""><b>Bigos Burgers</b><br><i class="slog">Zâmbește, Bigos te iubește!</i><br>Meniul, jocurile și lista ta BIGOS, într-o singură aplicație.</div>
+</div>
+</main>
+
+<nav class="nav" aria-label="Navigare">
+<button data-go="acasa" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Acasă</button>
+<button data-go="meniu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0z"/><path d="M3 14h18M4 17.5h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Meniu</button>
+<button data-go="jocuri"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg>Jocuri</button>
+<button data-go="recompense"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zm0 0c1.5-3 5-4 5.5-2S15 8 12 8z"/></svg>Recompense</button>
+<button data-go="mai"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mai mult</button>
+</nav>
+
+<div class="prod" id="prod" hidden><div id="prodIn"></div></div>
+<div class="prod" id="lst" hidden><div id="lstIn"></div></div>
+<button class="lbar" id="lbar" hidden><span class="lb1"><b id="lbN">0</b> <span id="lbW">produse</span> în listă</span><span class="lb2" id="lbT">0 lei</span></button>
+<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="nwT"><div class="nws"><div class="nwh"><img src="assets/logo.png" alt=""><div><h2 id="nwT">Ce e nou</h2><span id="nwV"></span></div><button class="nwx" aria-label="Închide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="nwb" id="nwB"></div><button class="pill r nwok">Am înțeles</button></div></div>
+<div class="sheet" id="confirm" hidden><div><h2>Ștergi toate scorurile?</h2><p>Punctele și statisticile revin la zero.</p><div style="display:grid;gap:10px"><button class="pill r" id="yes">Da, șterge</button><button class="pill o" id="no">Renunț</button></div></div></div>
+
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Bun venit în aplicația BIGOS" hidden>
+<div class="onbt"><img src="assets/logo.png" alt="BIGOS"><button id="onbSkip">Sari peste</button></div>
+<div class="onbs" id="onbS">
+<section class="onbp" aria-roledescription="pas" aria-label="1 din 3"><div class="onbi"><div class="onbg"></div><img class="ob1" src="assets/burger.webp" alt=""><span class="onbtag">Bolt Food · Glovo</span></div><h2>Meniul BIGOS<br>în buzunar</h2><p>Tot meniul cu prețuri și poze. Salvezi favoritele cu o inimioară, faci lista și comanzi pe Bolt Food sau Glovo dintr-o apăsare.</p></section>
+<section class="onbp" aria-roledescription="pas" aria-label="2 din 3"><div class="onbi"><div class="onbg"></div><img class="ob2a" src="assets/flappy.webp" alt=""><img class="ob2b" src="assets/slot.webp" alt=""><span class="onbtag">+ puncte BIGOS</span></div><h2>Joacă și<br>strângi puncte</h2><p>Bate calculatorul la X și 0 sau zboară cu Flappy Burger și strângi puncte BIGOS. Mai ai BIGOS CASINO și BIGOS Tycoon, cu Mo de la BIGOS TV.</p></section>
+<section class="onbp" aria-roledescription="pas" aria-label="3 din 3"><div class="onbi"><div class="onbg"></div><div class="onbk"><small>Codul tău</small><b>7B3F2A</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>valabil 48 de ore</span></div><span class="onbtag">Arată-l la casă</span></div><h2>Punctele devin<br>burgeri</h2><p>La Recompense schimbi punctele pe produse BIGOS și primești un cod pe care îl arăți la casă. Cu un cont, punctele te urmează pe orice telefon.</p></section>
+</div>
+<div class="onbf"><div class="onbd" id="onbD" aria-hidden="true"><i></i><i></i><i></i></div><button class="pill r" id="onbN">Mai departe</button><button class="onbl" id="onbA" style="visibility:hidden" tabindex="-1">Fă-ți cont BIGOS</button></div>
+</div>
+<script src="version.js?v=1.9.56"></script>
+<script src="menu.js?v=1.9.56"></script>
+<script src="config.js?v=1.9.56"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const GAMES=[
+ {id:'xo',name:'X și 0',sub:'Burger vs Mozza',img:'assets/mozza.webp',tags:['2','cpu'],meta:['1-2 jucători','Clasic'],win:['p','15 puncte BIGOS când bați calculatorul']},
+ {id:'flappy',name:'Flappy Burger',sub:'Zboară printre cartofii pai',img:'assets/flappy.webp',cover:true,tags:['1'],meta:['1 jucător','Nou'],win:['p','2 puncte BIGOS pe fiecare cartof']},
+ {id:'tycoon',name:'BIGOS Tycoon',sub:'Lanțul tău BIGOS în toată România, cu Mo',img:'assets/tycoon.webp',cover:true,tags:['1'],meta:['1 jucător','Nou'],win:['c','Bani în joc, pentru Shop și orașe noi']},
+ {id:'slot',name:'BIGOS CASINO',sub:'Încearcă-ți norocul la jackpot',img:'assets/slot.webp',cover:true,tags:['1'],meta:['Cu cont','Nou'],win:['j','puncte BIGOS și jackpot cu cod la casă (o învârtire costă 5 puncte)']}
+];
+const WIN_IC={p:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',c:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.6.8-2.6 1.9 0 2.6 5.2 1.5 5.2 4.2 0 1.1-1.1 1.9-2.6 1.9-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/>',j:'<path d="M5 9h14v11H5zM3.5 6h17v3h-17zM12 6v14M12 6c-1.5-3-5-3-5-1s5 1 5 1zm0 0c1.5-3 5-3 5-1s-5 1-5 1z"/>'};
+const load=()=>{let s={games:0,X:0,O:0,cpu:0,D:0};try{Object.assign(s,JSON.parse(localStorage.getItem('bigos-stats'))||{})}catch(e){}return s};
+const TITLES={acasa:['Bigos Burgers','Zâmbește, Bigos te iubește!'],meniu:['Meniu','Zâmbește, Bigos te iubește!'],jocuri:['Jocuri','Alege ce joci azi'],scoruri:['Scoruri','Cum stai la BIGOS'],mai:['Mai mult','Setări și noutăți'],recompense:['Recompense','Oferte și produse pe puncte']};
+
+function go(v){
+ if(v==='cont'){v='mai';setTimeout(()=>{if(window.BIGOS_ACCOUNT)window.BIGOS_ACCOUNT.open()},350)}
+ if(!TITLES[v])v='acasa';
+ document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+ document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('ttl').innerHTML=TITLES[v][0]+'<small>'+TITLES[v][1]+'</small>';
+ if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+ if(v==='scoruri')stats();
+ if(v==='recompense'&&window.BIGOS_REWARDS)window.BIGOS_REWARDS.show();
+ if(v==='acasa'&&window.BIGOS_REWARDS&&window.BIGOS_REWARDS.home)setTimeout(window.BIGOS_REWARDS.home,350);
+ if(v==='acasa'&&typeof homeIn==='function')homeIn();else STG=true;
+ if(typeof updL==='function')updL();
+ scrollTo(0,0);
+}
+document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>{if(i.complete)i.classList.add('ld')}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+
+
+// listă jocuri
+function list(f){
+ $('glist').innerHTML=GAMES.filter(g=>f==='toate'||g.tags.includes(f)).map(g=>{
+  const inner=`<div class="th"><img src="${g.img}" alt=""${g.cover?' style="width:100%;height:100%;object-fit:cover"':''}></div><div><h3>${g.name}</h3><p>${g.sub}</p><div class="meta">${g.meta.map(m=>`<span>${m}</span>`).join('')}</div>${g.win?`<div class="gwin ${g.win[0]==='c'?'c':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${WIN_IC[g.win[0]]}</svg><span><b>Ce câștigi:</b> ${g.win[1]}</span></div>`:''}</div>`;
+  return g.soon?`<div class="gc soon">${inner}</div>`:`<a class="gc" href="games/${g.id}/index.html">${inner}</a>`}).join('')||'<p class="empty">Niciun joc aici încă.</p>';
+}
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));list(c.dataset.f)};
+list('toate');
+
+// scoruri
+function stats(){
+ const s=load(),wins=s.X+s.O,fb=+s.fb||0,fbg=+s.fbg||0,fbB=Math.max(+s.fbBest||0,+localStorage.getItem('bigos-flappy-best')||0);
+ let sl={spent:0,won:0};try{Object.assign(sl,JSON.parse(localStorage.getItem('bigos-slot'))||{})}catch(e){}
+ const P=Math.max(0,s.games*10+wins*5+fb*2-(+sl.spent||0)+(+sl.won||0));
+ $('pts').textContent=P;window.BIGOS_POINTS=P;if($('rPts'))$('rPts').textContent=P;dispatchEvent(new Event('bigos:points'));
+ $('stats').innerHTML=`<div class="st big"><img src="assets/logo.png" alt=""><div><b>${P}</b><span style="color:#f3dfb4">puncte BIGOS · X și 0: 15 când bați calculatorul · Flappy: 2 pe cartof · BIGOS Casino: 5 pe învârtire</span></div></div>
+ <div class="st"><b>${s.games+(+s.xn||0)}</b><span>Jocuri X și 0</span></div><div class="st"><b>${s.D}</b><span>Egaluri</span></div>
+ <div class="st"><b>${fbB}</b><span>Record Flappy Burger</span></div><div class="st"><b>${fbg}</b><span>Zboruri Flappy</span></div>`;
+ const sX=s.X+(+s.pX||0),sO=s.O+(+s.pO||0),max=Math.max(1,sX,sO,s.cpu,s.D);
+ const rows=[['Mozza (X)',sX,'linear-gradient(90deg,#ffd23f,#ffb000)'],['Burger (0)',sO,'linear-gradient(90deg,#ff5a36,#da291c)'],['Calculator',s.cpu,'linear-gradient(90deg,#ff9a1f,#ff5e00)'],['Egal',s.D,'linear-gradient(90deg,#ffc72c,#ff8a00,#e8461c)']];
+ $('bars').innerHTML=s.games?'<h3 style="font-size:20px">Victorii X și 0</h3>'+rows.map(([n,v,c])=>`<div class="br"><span>${n}</span><div><i class="${v?'':'z'}" style="width:${v/max*100}%;background:${c}"></i></div><span>${v}</span></div>`).join(''):(fbg?'':'<p class="empty">Joacă primul meci ca să vezi statisticile.</p>');
+}
+stats();
+$('ptsBtn').onclick=()=>go('recompense');
+
+// mai mult
+$('verTx').textContent='v'+window.BIGOS_VERSION;
+const sh=$('sheet');
+// „Ce e nou”: noutățile din version.js, cu iconiță, etichetă și „Încearcă acum”
+const NW_IC={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',menu:'<path d="M4 11a8 8 0 0 1 16 0z"/><path d="M3 14h18M4 17.5h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zm0 0c1.5-3 5-4 5.5-2S15 8 12 8z"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/>'};
+const NW_RULES=[[/tycoon/i,'BIGOS Tycoon','game','games/tycoon/index.html'],[/casino|păcănele/i,'BIGOS CASINO','game','games/slot/index.html'],[/^flappy/i,'Flappy Burger','game','games/flappy/index.html'],[/^x și 0/i,'X și 0','game','games/xo/index.html'],[/^(joc nou|jocuri)/i,'Jocuri','game','#jocuri'],[/^(sărbători|crăciun)/i,'Sărbători','snow','#acasa'],[/^(meniu|fișa produsului)/i,'Meniu','menu','#meniu'],[/^(recompense|ofert|codurile)/i,'Recompense','gift','#recompense'],[/^acasă/i,'Acasă','home','#acasa'],[/^(mai mult|ce e nou)/i,'Ce e nou','star','#mai'],[/./,'Aplicația','star','#acasa']];
+const nwEsc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const nwPick=t=>NW_RULES.find(([re])=>re.test(t));
+const nwParse=c=>{const m=c.match(/^([^:!?.]{2,28}):\s+([\s\S]+)$/);let r=nwPick(m?m[1]:c);let tag=r[1],body=c;if(m){tag=m[1];body=m[2]}return{tag,ic:r[2],to:r[3],body:body.charAt(0).toUpperCase()+body.slice(1)}};
+const nwLink=(to,cls,inner,lbl)=>to.startsWith('#')?`<button class="${cls}" data-go="${to.slice(1)}"${lbl?` aria-label="${nwEsc(lbl)}"`:''}>${inner}</button>`:`<a class="${cls}" href="${to}"${lbl?` aria-label="${nwEsc(lbl)}"`:''}>${inner}</a>`;
+const nwSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NW_IC[k]}</svg>`;
+const NW_SEEN='bigos-ver-seen';let nwSeen=null;try{nwSeen=localStorage.getItem(NW_SEEN)}catch(e){}
+if(nwSeen===null){try{localStorage.setItem(NW_SEEN,window.BIGOS_VERSION)}catch(e){}nwSeen=window.BIGOS_VERSION}
+const nwDot=()=>{const unseen=nwSeen!==window.BIGOS_VERSION,nb=document.querySelector('.nav button[data-go="mai"]');$('ver').classList.toggle('nwnew',unseen);if(nb){let d=nb.querySelector('.ndot.sm');if(unseen&&!d){d=document.createElement('span');d.className='ndot sm';d.setAttribute('aria-hidden','true');nb.appendChild(d);nb.setAttribute('aria-label','Mai mult, noutăți în aplicație')}else if(!unseen&&d){d.remove();nb.removeAttribute('aria-label')}}};
+const nwRender=all=>{const L=window.BIGOS_CHANGES||[],top=nwParse(L[0]||''),rest=L.slice(1),N=all?rest.length:Math.min(6,rest.length);
+ $('nwV').textContent='Versiunea '+window.BIGOS_VERSION;
+ $('nwB').innerHTML=(L.length?`<article class="nwtop"><span class="nwk"><i>Nou acum</i><b>${nwSvg(top.ic)}${nwEsc(top.tag)}</b></span><p>${nwEsc(top.body)}</p>${top.to==='#mai'?'':nwLink(top.to,'pill y nwgo','Încearcă acum <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')}</article>`:'')
+ +(N?`<h3 class="nwsub">Mai devreme</h3><ul class="nwl">`+rest.slice(0,N).map(c=>{const it=nwParse(c);return`<li>${nwLink(it.to,'nwi',`<span class="nwc">${nwSvg(it.ic)}</span><span class="nwt"><b>${nwEsc(it.tag)}</b>${nwEsc(it.body)}</span><svg class="nwr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`,it.tag+': '+it.body)}</li>`}).join('')+'</ul>':'')
+ +(!all&&rest.length>N?`<button class="nwall" id="nwAll">Vezi toate noutățile (${rest.length})</button>`:'');
+ const a=$('nwAll');if(a)a.onclick=e=>{e.stopPropagation();nwRender(true);const f=$('nwB').querySelectorAll('.nwi')[N];if(f)f.focus({preventScroll:true})};
+};
+const nwOpen=()=>{nwRender(false);sh.hidden=false;$('nwB').scrollTop=0;nwSeen=window.BIGOS_VERSION;try{localStorage.setItem(NW_SEEN,nwSeen)}catch(e){}nwDot();setTimeout(()=>{const b=sh.querySelector('.nwx');if(b)b.focus({preventScroll:true})},60)};
+$('ver').onclick=nwOpen;
+sh.onclick=e=>{if(e.target===sh||e.target.closest('.nwx,.nwok,[data-go],a[href]'))sh.hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)sh.hidden=true});
+nwDot();
+$('resetAll').onclick=()=>$('confirm').hidden=false;
+$('no').onclick=()=>$('confirm').hidden=true;
+$('yes').onclick=()=>{try{localStorage.removeItem('bigos-stats');localStorage.removeItem('bigos-xo');localStorage.removeItem('bigos-flappy-best')}catch(e){}$('confirm').hidden=true;stats()};
+window.BIGOS_HOOKS=Object.assign(window.BIGOS_HOOKS||{},{stats,go});
+$('yes').addEventListener('click',()=>dispatchEvent(new Event('bigos:reset')));
+
+
+// ===== MENIU =====
+const MENU=window.BIGOS_MENU,INFO=window.BIGOS_INFO;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const lei=p=>(Math.round(p*100)/100).toFixed(2).replace('.',',')+' lei';
+const ICONS={
+ beer:'<path d="M6 7h9v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 7a2.5 2.5 0 0 1 2.5-3 3 3 0 0 1 5 0A2.5 2.5 0 0 1 15 7"/><path d="M9 11v6M12 11v6"/>',
+ coffee:'<path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M11.5 3c0 1.5 1 1.5 1 3"/>',
+ drink:'<path d="M6 6h12l-1.5 14a1.5 1.5 0 0 1-1.5 1.3H9a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M6.5 11h11"/><path d="M13 6l2-4h3"/>',
+ can:'<rect x="7" y="4" width="10" height="17" rx="2"/><path d="M9 4V3h6v1M7 8h10M7 17h10"/>',
+ sauce:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 12c0-2 1.5-3 4-3s4 1 4 3"/>',
+ dessert:'<path d="M4 11a8 8 0 0 1 16 0z"/><path d="M3 14h18M4.5 17h15a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/>'};
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ALL=[];MENU.forEach(c=>c.items.forEach((it,i)=>{it.cat=c.id;it.key=c.id+'-'+i;
+ it.vars=it.v?it.v.map(([l,p,w,d])=>({l,p,w:w||'',d})):[{l:'',p:it.p,w:it.w||'',d:it.d}];ALL.push(it)}));
+const byKey=k=>ALL.find(x=>x.key===k);
+const minP=it=>Math.min(...it.vars.map(v=>v.p));
+const descOf=d=>Array.isArray(d)?d.join(' · '):(d||'');
+const thumb=(it)=>it.img?`<img src="assets/menu/${it.img}.webp" alt="" loading="lazy">`:`<span class="ic2" style="--c:${it.c}"><svg viewBox="0 0 24 24">${ICONS[it.icon]||ICONS.drink}</svg></span>`;
+const tagH=t=>t?`<span class="tagp${t==='Nou'?' nou':''}">${t}</span>`:'';
+
+// deschide aplicatiile Bolt / Glovo
+const PKG={bolt:['com.bolt.deliveryclient','ee.mtakso.client'],glovo:['com.glovo']};
+async function openApp(which){
+ if(LIST.length)snapL();
+ if(LIST.length&&await copyL(false))toast('Lista e copiată · deschid '+(which==='bolt'?'Bolt Food':'Glovo'));
+ const url=INFO[which],P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.OpenApp;
+ if(P){try{await P.open({url,packages:PKG[which]});return}catch(e){}}
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openApp(b.dataset.open)}});
+
+// lista clientului
+const LKEY='bigos-lista';let LIST=[];try{LIST=JSON.parse(localStorage.getItem(LKEY))||[]}catch(e){}
+LIST=LIST.filter(r=>byKey(r.k)&&byKey(r.k).vars[r.vi]);
+const saveL=(fromCloud)=>{try{localStorage.setItem(LKEY,JSON.stringify(LIST));if(fromCloud!==true)localStorage.setItem('bigos-lista-ts',String(Date.now()))}catch(e){};updL();if(fromCloud!==true)dispatchEvent(new Event('bigos:list'))};
+window.BIGOS_HOOKS=Object.assign(window.BIGOS_HOOKS||{},{reloadList(){try{LIST=JSON.parse(localStorage.getItem(LKEY))||[]}catch(e){LIST=[]}saveL(true);if(!$('lst').hidden)renderL()}});
+const rowP=r=>byKey(r.k).vars[r.vi].p*r.q;
+function addL(k,vi,q){const r=LIST.find(x=>x.k===k&&x.vi===vi);if(r)r.q+=q;else LIST.push({k,vi,q});saveL();
+ const it=byKey(k),v=it.vars[vi];toast('✓ '+it.n+(v.l?' '+v.l:'')+' adăugat');if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}}
+/* mișcare BIGOS: produsul zboară spre listă, inimioare, intrare în cascadă (skill-uri motion-design + genjutsu) */
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const onScr=el=>{if(!el||el.hidden||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+function popEl(el){if(el&&el.animate)try{el.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.3,1.5,.5,1)'})}catch(e){}}
+function flyAdd(src,rect,img){try{
+ if(RM())return;
+ const tg=[['lbar','lbN'],['openList','lcnt']].map(([a,b])=>[$(a),$(b)]).find(([t])=>onScr(t))||[document.querySelector('.nav [data-go="meniu"]'),null];
+ const T=tg[0];if(!T||!onScr(T))return;
+ const card=src&&src.closest('.mi,.hc,.pc,.fc');
+ if(!img&&card){const im=card.querySelector('img');if(im&&im.complete&&im.naturalWidth)img=im.currentSrc||im.src}
+ const r=rect||(card?(card.querySelector('img')||src):src).getBoundingClientRect();
+ const sx=r.left+r.width/2,sy=r.top+Math.min(r.height,140)/2,tr=T.getBoundingClientRect(),tx=tr.left+tr.width/2,ty=tr.top+tr.height/2;
+ const f=document.createElement('div');f.className='fly';f.setAttribute('aria-hidden','true');
+ if(img){const i=new Image();i.alt='';i.src=img;f.append(i)}else f.innerHTML='<b>+1</b>';
+ document.body.append(f);
+ const lift=Math.min(130,Math.abs(ty-sy)*.25+60),mx=sx+(tx-sx)*.5,my=Math.min(sy,ty)-lift;
+ const a=f.animate([{transform:`translate(${sx}px,${sy}px) scale(.6)`,opacity:0},{transform:`translate(${sx}px,${sy-10}px) scale(1.05)`,opacity:1,offset:.15},{transform:`translate(${mx}px,${my}px) scale(.8)`,opacity:1,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.28)`,opacity:.85}],{duration:680,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});
+ const done=()=>{f.remove();popEl(T);popEl(tg[1])};a.onfinish=done;setTimeout(()=>{if(f.isConnected)done()},1200);
+}catch(e){}}
+const HEART_S='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+function hearts(x,y){try{if(RM())return;const w=document.createElement('div');w.className='hburst';w.style.transform=`translate(${x}px,${y}px)`;
+ for(let k=0;k<7;k++){const i=document.createElement('i');i.innerHTML=HEART_S;w.append(i);const an=-Math.PI/2+k*Math.PI*2/7,d=28+(k%2)*10;
+  i.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(an)*d*.6}px,${Math.sin(an)*d*.6}px) scale(1)`,opacity:1,offset:.5},{transform:`translate(${Math.cos(an)*d}px,${Math.sin(an)*d-8}px) scale(.55)`,opacity:0}],{duration:640,delay:k*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}
+ document.body.append(w);setTimeout(()=>w.remove(),900)}catch(e){}}
+let STG=false;function homeIn(){if(STG)return;STG=true;if(RM())return;requestAnimationFrame(()=>{try{
+ const els=[...document.querySelectorAll('#v-acasa .wrap>*')].filter(e=>e&&!e.hidden&&e.getClientRects().length&&e.getBoundingClientRect().top<innerHeight+40);
+ els.slice(0,9).forEach((e,i)=>e.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:400,delay:80+i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}catch(e){}})}
+let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1600)}
+function updL(){const n=LIST.reduce((s,r)=>s+r.q,0),t=LIST.reduce((s,r)=>s+rowP(r),0);
+ $('lcnt').textContent=n;$('lbN').textContent=n;$('lbW').textContent=n===1?'produs':n%100>=20||n%100===0&&n>0?'de produse':'produse';$('lbT').textContent=lei(t);
+ $('lbar').hidden=!n||$('v-meniu').hidden;
+ document.querySelectorAll('.mi').forEach(c=>{const on=LIST.some(r=>r.k===c.dataset.k);const a=c.querySelector('.add');if(a){a.classList.toggle('ok',on);a.innerHTML=on?CHECK:PLUS}});
+ if(!$('lst').hidden)renderL();}
+function listText(){const t=LIST.reduce((s,r)=>s+rowP(r),0);return 'Comanda mea BIGOS:\n'+LIST.map(r=>{const it=byKey(r.k),v=it.vars[r.vi];return `${r.q} × ${it.n}${v.l?' ('+v.l+')':''} – ${lei(rowP(r))}`}).join('\n')+`\nTotal: ${lei(t)}`}
+async function copyL(say){if(!LIST.length)return false;const txt=listText();let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}if(say)toast(ok?'Lista e copiată':'Nu am putut copia lista');return ok}
+// „Completează comanda”: ce lipsește din listă (garnitură, sos, băutură, desert) – sugestii locale, prețurile din meniu
+let UPX=false;
+const UPG={main:['burgers','cevabun','minibox'],side:['cartofi'],sauce:['sosuri'],drink:['bere','racoritoare','coffee','specialcoffee'],sweet:['desert'],hot:['coffee','specialcoffee']};
+function upsell(){if(UPX||!LIST.length)return [];const cats=new Set(LIST.map(r=>byKey(r.k).cat)),has=g=>UPG[g].some(c=>cats.has(c)),out=[];
+ const want=(n,why)=>{const it=ALL.find(x=>x.n===n);if(it&&it.vars.length===1&&!LIST.some(r=>r.k===it.key))out.push({it,why})};
+ if(has('main')){if(!has('side'))want('Cartofi Bigos','Garnitură');if(!has('sauce'))want('Sos Bigos','Sos');if(!has('drink'))want('Limonadă','Băutură')}
+ else if(has('side')&&!has('sauce'))want('Sos Bigos','Sos');
+ if(has('hot')&&!has('sweet'))want('Papanași cu ciocolată','Desert');
+ return out.slice(0,3)}
+function upH(){const u=upsell();if(!u.length)return '';
+ return `<section class="lup" aria-label="Completează comanda"><div class="uh"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg></i><div><h3>Completează comanda</h3><small>${u.length===1?'Mai lipsește ceva bun':'Merg perfect cu ce ai ales'}</small></div></div>
+ <button class="ux" id="upx" aria-label="Ascunde sugestiile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ ${u.map(({it,why})=>`<div class="urow"><span class="t">${thumb(it)}</span><div><b>${esc(it.n)}</b><small>${esc(why)} · <em>${lei(minP(it))}</em></small></div><button class="add" data-add="${it.key}" aria-label="Adaugă ${esc(it.n)} în listă, ${lei(minP(it))}">${PLUS}</button></div>`).join('')}</section>`}
+// rândul adăugat din sugestii se luminează scurt (doar transform/opacity pe un strat; fără la reduce-motion)
+function flashL(k){if(RM())return;requestAnimationFrame(()=>{const i=LIST.findIndex(r=>r.k===k&&r.vi===0),row=document.querySelectorAll('#lstIn .lrow')[i];if(!row||!row.animate)return;
+ const t=row.querySelector('.t');try{row.animate([{backgroundColor:'rgba(255,199,44,.45)'},{backgroundColor:'rgba(255,199,44,0)'}],{duration:900,easing:'ease-out'});if(t)t.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.3,1.5,.5,1)'})}catch(e){}})}
+function renderL(){
+ const n=LIST.reduce((s,r)=>s+r.q,0),t=LIST.reduce((s,r)=>s+rowP(r),0);
+ $('lstIn').innerHTML=`<div class="lh"><h2>Lista mea</h2><button class="back" id="lx" aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`+
+ (n?LIST.map((r,i)=>{const it=byKey(r.k),v=it.vars[r.vi];return `<div class="lrow"><span class="t">${thumb(it)}</span><div><h3>${esc(it.n)}</h3><small>${esc(v.l?v.l+' · ':'')}${lei(v.p)} / buc</small></div><div class="r"><b>${lei(rowP(r))}</b><div class="step"><button data-lm="${i}" aria-label="Scade">−</button><b>${r.q}</b><button data-lp="${i}" aria-label="Adaugă">+</button></div></div></div>`}).join('')+upH()+
+ `<div class="ltot"><span>Total (${n===1?'1 produs':n%100>=20||n%100===0?n+' de produse':n+' produse'})</span><b>${lei(t)}</b></div>${savH()}<div class="lfoot"><div class="ordr"><button class="pill dl" data-open="bolt" aria-label="Comandă pe Bolt Food"><img class="lg" src="assets/bolt.png" alt="Bolt Food"></button><button class="pill dl" data-open="glovo" aria-label="Comandă pe Glovo"><img class="lg g" src="assets/glovo.png" alt="Glovo"></button></div><div class="ordr"><button class="pill y" id="lcopy">Copiază lista</button><button class="pill o" id="lclear">Golește lista</button></div><p>Bolt Food și Glovo nu permit altor aplicații să pună produse direct în coș. Când apeși pe Bolt sau Glovo, lista se copiază automat, ca s-o ai în față cât adaugi produsele în coș. Prețurile sunt cele din restaurant și pot diferi în aplicațiile de livrare.</p></div>`
+ :`<div class="lempty"><img src="assets/logo.png" alt=""><p>Lista e goală. Apasă <b>+</b> lângă produsele din meniu ca să le adaugi.</p><button class="pill r" id="lgo">Vezi meniul</button></div>`);
+ $('lx').onclick=closeL;
+ const ux=$('upx');if(ux)ux.onclick=()=>{UPX=true;renderL()};
+ savWire();
+ const g=$('lgo');if(g)g.onclick=closeL;
+ const cp=$('lcopy');if(cp)cp.onclick=()=>{snapL();copyL(true)};
+ const c=$('lclear');if(c)c.onclick=()=>{if(c.dataset.sure){snapL();LIST=[];saveL()}else{c.dataset.sure=1;c.textContent='Apasă din nou ca să golești'}};
+}
+function openL(){renderL();$('lst').hidden=false;document.body.style.overflow='hidden'}
+function closeL(){$('lst').hidden=true;document.body.style.overflow=''}
+$('lst').addEventListener('click',e=>{if(e.target===$('lst'))return closeL();
+ const m=e.target.closest('[data-lm]'),p=e.target.closest('[data-lp]');
+ if(m){const r=LIST[+m.dataset.lm];r.q--;if(r.q<=0)LIST.splice(+m.dataset.lm,1);saveL()}
+ if(p){LIST[+p.dataset.lp].q++;saveL()}});
+$('openList').onclick=openL;$('lbar').onclick=openL;
+
+// locațiile BIGOS: stare deschis/închis (ora din Craiova), hartă, Waze, sună
+const LOCS=INFO.locations&&INFO.locations.length?INFO.locations:[{id:'main',name:INFO.name,short:INFO.name,address:INFO.address,hours:INFO.hours}];
+const telOf=l=>l.phoneRaw||INFO.phoneRaw,phoneOf=l=>l.phone||INFO.phone;
+const qOf=l=>encodeURIComponent('BIGOS Burger, '+l.address);
+const mapOf=l=>'https://www.google.com/maps/search/?api=1&query='+qOf(l),wazeOf=l=>'https://waze.com/ul?q='+qOf(l)+'&navigate=yes';
+let LOC=LOCS[0];try{LOC=LOCS.find(l=>l.id===localStorage.getItem('bigos-locatie'))||LOCS[0]}catch(e){}
+function openState(hours){
+ const m=(hours||'').match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);if(!m)return null;
+ const o=+m[1]*60+ +m[2],c=+m[3]*60+ +m[4],fmt=(h,mm)=>String(h).padStart(2,'0')+':'+mm;
+ let t;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());t=+p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value}catch(e){const d=new Date();t=d.getHours()*60+d.getMinutes()}
+ const isOpen=c>o?(t>=o&&t<c):(t>=o||t<c);
+ const until=(x)=>((x-t)%1440+1440)%1440;
+ const oS=fmt(m[1],m[2]),cS=fmt(m[3],m[4]);
+ if(isOpen)return until(c)<=60?['soon','Se închide curând','la '+cS]:['on','Deschis','până la '+cS];
+ return until(o)<=60?['soon','Deschide curând','la '+oS]:['off','Închis','deschide la '+oS];
+}
+const stH=l=>{const s=openState(l.hours);return s?`<span class="rst ${s[0]}"><i></i><b>${esc(s[1])}</b><span>${esc(s[2])}</span></span>`:`<span class="rst na"><i></i><b>${esc(l.name)}</b></span>`};
+const hrsT=l=>l.hours?'Program zilnic '+l.hours:'Programul îl vezi pe hartă';
+function paintMenuLoc(){
+ $('rSeg').hidden=LOCS.length<2;
+ $('rSeg').innerHTML=LOCS.map(l=>`<button data-loc="${esc(l.id)}" aria-pressed="${l===LOC}">${esc(l.short)}</button>`).join('');
+ const st=openState(LOC.hours),e=$('mSt');
+ e.className='rst '+(st?st[0]:'na');e.querySelector('b').textContent=st?st[1]:LOC.name;e.querySelector('span').textContent=st?st[2]:'';
+ $('rAddr').textContent=LOC.address;$('rHours').textContent=hrsT(LOC);$('rMap').href=mapOf(LOC);
+ $('rCall').href='tel:'+telOf(LOC);$('rCall').innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/></svg>Sună la BIGOS <b>'+esc(phoneOf(LOC))+'</b>';
+}
+function paintHomeLocs(){
+ $('hLocs').innerHTML=LOCS.map(l=>`<div class="hloc"><a class="hl" href="${mapOf(l)}" target="_blank" rel="noopener">${stH(l)}<span class="ha">${esc(l.address)}</span><span class="hh">${esc(hrsT(l))}</span></a><a class="hi" href="${mapOf(l)}" target="_blank" rel="noopener" aria-label="Hartă ${esc(l.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a class="hi" href="${wazeOf(l)}" target="_blank" rel="noopener" aria-label="Waze ${esc(l.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></a></div>`).join('');
+ $('hCall').href='tel:'+INFO.phoneRaw;
+}
+function paintSt(){paintMenuLoc();paintHomeLocs()}
+$('rSeg').onclick=e=>{const b=e.target.closest('[data-loc]');if(!b)return;LOC=LOCS.find(l=>l.id===b.dataset.loc)||LOCS[0];try{localStorage.setItem('bigos-locatie',LOC.id)}catch(_){};paintMenuLoc()};
+paintSt();setInterval(paintSt,30000);
+// secțiunea Bestsellers: toate produsele marcate Popular în menu.js, prima în Meniu
+const BEST={id:'best',name:'Bestsellers',sub:'Cele mai iubite produse BIGOS',items:ALL.filter(it=>it.tag==='Popular')};
+// favoritele clientului (doar pe acest telefon): cheie = categorie|nume, ca să reziste la reordonarea meniului
+const FKEY='bigos-favorite',favId=it=>it.cat+'|'+it.n;let FAVS=[];try{FAVS=JSON.parse(localStorage.getItem(FKEY))||[]}catch(e){}
+if(!Array.isArray(FAVS))FAVS=[];FAVS=FAVS.filter(f=>ALL.some(it=>favId(it)===f));
+const isFav=it=>FAVS.includes(favId(it));
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 9 2.4C21 15 12 20.5 12 20.5z"/></svg>';
+const favB=it=>{const on=isFav(it);return `<button class="fav${on?' on':''}" data-fav="${it.key}" aria-pressed="${on}" aria-label="${on?'Scoate de la favorite':'Adaugă la favorite'}: ${esc(it.n)}">${HEART}</button>`};
+let SECS=[];
+function buildSecs(){const fi=FAVS.map(f=>ALL.find(it=>favId(it)===f)).filter(Boolean);
+ SECS=[...(fi.length?[{id:'fav',name:'Favoritele mele',sub:fi.length===1?'1 produs salvat de tine':fi.length+' produse salvate de tine',items:fi,cls:'favs'}]:[]),...(BEST.items.length?[BEST]:[]),...MENU];
+ $('mchips').innerHTML=SECS.map((c,i)=>`<button class="chip" data-c="${c.id}" aria-pressed="${i===0}">${c.id==='fav'?'♥ Favorite':esc(c.name)}</button>`).join('');}
+buildSecs();
+$('mnote').textContent='Prețuri din restaurant, '+INFO.updated+'. În Bolt Food și Glovo prețurile pot diferi. Unele poze sunt ilustrative (Bolt Food, Glovo, Wikimedia Commons).';
+function card(it){const multi=it.vars.length>1,v0=it.vars[0];
+ return `<div class="mi" data-k="${it.key}"><div>${tagH(it.tag)}<h3><button class="mname" data-k="${it.key}">${esc(it.n)}</button></h3>${multi?`<p>${esc(it.vars.map(v=>v.l).join(' · '))}</p>`:(descOf(v0.d)?`<p>${esc(descOf(v0.d))}</p>`:'')}<span class="pr"><b>${multi?'de la ':''}${lei(minP(it))}</b>${!multi&&v0.w?`<span>${esc(v0.w)}</span>`:''}</span></div><span class="ph">${thumb(it)}</span>${favB(it)}<button class="add" data-add="${it.key}" aria-label="Adaugă ${esc(it.n)} în listă">${PLUS}</button></div>`}
+// filtre rapide sub căutare (doar afișare; prețurile și meniul nu se schimbă)
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const itTxt=it=>norm(it.n+' '+it.vars.map(v=>v.l+' '+descOf(v.d)).join(' '));
+const FOOD=['burgers','cevabun','minibox','cartofi','desert'];
+const QSVG=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const QF=[
+ {id:'sub30',name:'Sub 30 lei',sub:'Mâncare până în 30 de lei',ic:QSVG('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>'),t:it=>FOOD.includes(it.cat)&&minP(it)<30},
+ {id:'pui',name:'Pui',sub:'Produse cu pui',ic:QSVG('<path d="M14.5 4.5a5 5 0 0 1 3 8.5l-4 4-4.5-4.5 4-4a5 5 0 0 1 1.5-4z"/><path d="M9 13l-3.5 3.5M5.5 16.5l-1.5 0 0 1.5 1.5 1.5 1.5 0 0-1.5z"/>'),t:it=>/\b(pui|aripioare)\b/.test(itTxt(it))},
+ {id:'vita',name:'Vită',sub:'Produse cu carne de vită',ic:QSVG('<path d="M4 10h16M5 10a7 5 0 0 1 14 0M4 14h16M5 14v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1"/>'),t:it=>/\b(vita|carne)\b/.test(itTxt(it))},
+ {id:'nou',name:'Noutăți',sub:'Produse noi în meniu',ic:QSVG('<path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/>'),t:it=>it.tag==='Nou'}
+];
+let QSEL=null;
+function paintQuick(){$('mquick').innerHTML=QF.map(f=>`<button data-q="${f.id}" aria-pressed="${QSEL===f.id}"${QSEL===f.id?` aria-label="${esc(f.name)}, filtru activ, apasă ca să-l scoți"`:''}><span class="qi">${f.ic}</span>${esc(f.name)}</button>`).join('')}
+function mrender(q){
+ q=norm((q||'').trim());const f=QF.find(x=>x.id===QSEL);let n=0;
+ const out=(q||f?MENU:SECS).map(c=>{const its=c.items.filter(it=>(!q||(itTxt(it)+' '+norm(c.name)).includes(q))&&(!f||f.t(it)));n+=its.length;
+  return its.length?`<section class="msec${c.cls?' '+c.cls:c.sub?' best':''}" id="m-${c.id}"><h2>${esc(c.name)}</h2>${c.sub?`<p class="msub">${esc(c.sub)}</p>`:''}${its.map(card).join('')}</section>`:''}).join('');
+ const head=f&&n?`<div class="mfres" role="status"><div><b>${n===1?'1 produs':n<20?n+' produse':n+' de produse'}</b><span>${esc(f.sub)}${q?' · „'+esc($('mq').value.trim())+'”':''}</span></div><button data-qclear>Toate produsele</button></div>`:'';
+ $('mlist').innerHTML=head+(out||(f?`<div class="mnone"><p>Niciun produs găsit${q?' pentru „'+esc($('mq').value.trim())+'”':''} cu filtrul „${esc(f.name)}”.</p><button class="pill w" data-qclear>Scoate filtrul</button></div>`:'<p class="empty">Niciun produs găsit.</p>'));
+ $('mchips').style.display=q||f?'none':'';updL();
+}
+paintQuick();
+$('mquick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;QSEL=QSEL===b.dataset.q?null:b.dataset.q;paintQuick();mrender($('mq').value);
+ const top=$('mquick').getBoundingClientRect().top;if(top<80)scrollTo({top:scrollY+top-150,behavior:'smooth'});
+ const nb=$('mquick').querySelector(`[data-q="${b.dataset.q}"]`);if(nb)nb.focus({preventScroll:true})};
+$('mlist').addEventListener('click',e=>{if(e.target.closest('[data-qclear]')){QSEL=null;paintQuick();mrender($('mq').value)}});
+mrender('');
+$('mq').addEventListener('input',e=>mrender(e.target.value));
+$('mchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const s=$('m-'+b.dataset.c);if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
+let spyT;addEventListener('scroll',()=>{if($('v-meniu').hidden)return;clearTimeout(spyT);spyT=setTimeout(()=>{let cur=SECS[0].id;for(const c of SECS){const s=$('m-'+c.id);if(s&&s.getBoundingClientRect().top<170)cur=c.id}
+ document.querySelectorAll('#mchips .chip').forEach(b=>{const on=b.dataset.c===cur;b.setAttribute('aria-pressed',on);if(on){const ch=$('mchips');ch.scrollTo({left:b.offsetLeft-ch.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}})},60)},{passive:true});
+
+// fișă produs
+const prod=$('prod');let PS={k:null,vi:0,q:1};
+// „Merge bine cu”: 3 sugestii din meniu după categorie (doar afișare; prețurile din meniu nu se schimbă)
+const PAIRS={burgers:['Cartofi Bigos','Sos Bigos','Limonadă'],cevabun:['Cartofi Bigos','Sos usturoi','Limonadă'],minibox:['Sos Bigos','Limonadă','Papanași cu ciocolată'],
+ cartofi:['Sos Bigos','Sos Truffle','Injecția Bigos'],sosuri:['Cartofi crocanți','Cartofi Bigos','Meniu Mozza Sticks'],desert:['Cappuccino','Latte','Ciocolată caldă neagră'],
+ coffee:['Papanași cu ciocolată','Burger cu ciocolată','Papanași cu afine'],specialcoffee:['Papanași cu ciocolată','Burger cu ciocolată','Papanași cu afine'],
+ bere:['Cartofi Bigos','Meniu Mozza Sticks','Meniu Aripioare'],racoritoare:['Bigos Burger','Cartofi Bigos','Meniu Mozza Sticks']};
+function pairH(it){const ps=(PAIRS[it.cat]||[]).map(n=>ALL.find(x=>x.n===n)).filter(x=>x&&x!==it).slice(0,3);if(!ps.length)return '';
+ return `<div class="pair"><h3>Merge bine cu</h3><div class="pairs">${ps.map(x=>`<div class="pc" data-k="${x.key}"><span class="t">${thumb(x)}</span><b><button class="mname" data-k="${x.key}">${esc(x.n)}</button></b><small>${x.vars.length>1?'de la ':''}${lei(minP(x))}</small><button class="add" data-add="${x.key}" aria-label="Adaugă ${esc(x.n)} în listă">${PLUS}</button></div>`).join('')}</div></div>`}
+function drawProd(){const it=byKey(PS.k),v=it.vars[PS.vi],multi=it.vars.length>1;
+ const ing=Array.isArray(v.d)?`<h3>Ingrediente</h3><ul class="ing">${v.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:(v.d?`<p style="margin:0;color:var(--mut)">${esc(v.d)}</p>`:'');
+ $('prodIn').innerHTML=`<div class="hero">${it.img?`<img src="assets/menu/${it.img}.webp" alt="">`:`<span class="ph" style="position:absolute;inset:0;width:auto;height:auto;border-radius:0">${thumb(it)}</span>`}${favB(it)}<button class="x" id="px" aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="bd">${tagH(it.tag)}<h2>${esc(it.n)}</h2><div class="pp"><b>${lei(v.p)}</b>${v.w?`<span>${esc(v.w)}</span>`:''}</div>
+ ${multi?`<h3>Alege varianta</h3><div class="seg2">${it.vars.map((x,i)=>`<button data-vi="${i}" aria-pressed="${i===PS.vi}">${esc(x.l)}<small>${lei(x.p)}</small></button>`).join('')}</div>`:''}
+ ${ing}
+ <div class="addrow"><div class="step"><button id="qm" aria-label="Scade">−</button><b>${PS.q}</b><button id="qp" aria-label="Adaugă">+</button></div><button class="pill r" id="padd">Adaugă în listă · ${lei(v.p*PS.q)}</button></div>
+ <div class="ordr"><button class="pill dl" data-open="bolt" aria-label="Comandă pe Bolt Food"><img class="lg" src="assets/bolt.png" alt="Bolt Food"></button><button class="pill dl" data-open="glovo" aria-label="Comandă pe Glovo"><img class="lg g" src="assets/glovo.png" alt="Glovo"></button></div>
+ ${pairH(it)}
+ <p class="allg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><span>Ai o alergie sau o intoleranță? Ingredientele de mai sus sunt orientative. Întreabă personalul BIGOS înainte să comanzi${INFO.phoneRaw?` · <a href="tel:${INFO.phoneRaw}">Sună la BIGOS</a>`:''}.</span></p></div>`;
+ $('px').onclick=closeProd;$('qm').onclick=()=>{if(PS.q>1){PS.q--;drawProd()}};$('qp').onclick=()=>{PS.q++;drawProd()};
+ $('padd').onclick=()=>{const hi=prod.querySelector('.hero img'),hr=(hi||$('padd')).getBoundingClientRect(),src=hi&&hi.complete&&hi.naturalWidth?(hi.currentSrc||hi.src):null;addL(PS.k,PS.vi,PS.q);closeProd();flyAdd(null,{left:hr.left,top:hr.top+Math.max(0,hr.height-140)/2,width:hr.width,height:Math.min(hr.height,140)},src)};
+ $('prodIn').querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{PS.vi=+b.dataset.vi;drawProd()});
+}
+function openProd(k){PS={k,vi:0,q:1};drawProd();prod.hidden=false;$('prodIn').scrollTop=0;document.body.style.overflow='hidden'}
+function closeProd(){prod.hidden=true;document.body.style.overflow=''}
+prod.addEventListener('click',e=>{if(e.target===prod)closeProd()});
+function toggleFav(k,btn){const it=byKey(k);if(!it)return;const id=favId(it),on=!FAVS.includes(id);
+ const hr=on&&btn&&btn.getClientRects().length?btn.getBoundingClientRect():null;
+ if(on)FAVS.unshift(id);else FAVS=FAVS.filter(f=>f!==id);try{localStorage.setItem(FKEY,JSON.stringify(FAVS))}catch(e){}
+ const inMenu=btn&&btn.closest('#mlist'),anchor=inMenu?btn.closest('.mi'):null,sec=anchor&&anchor.closest('.msec'),
+  before=anchor?anchor.getBoundingClientRect().top:0,secId=sec&&sec.id,idx=anchor&&sec?[...sec.querySelectorAll('.mi')].indexOf(anchor):-1;
+ buildSecs();mrender($('mq').value);
+ // păstrează cardul apăsat în același loc pe ecran (secțiunea Favorite de sus nu împinge lista)
+ if(anchor&&secId&&secId!=='m-fav'){const ns=document.getElementById(secId),na=ns&&ns.querySelectorAll('.mi')[idx];if(na)scrollBy(0,na.getBoundingClientRect().top-before)}
+ document.querySelectorAll(`#mlist [data-fav="${k}"]`).forEach(b=>b.classList.add('pop'));
+ if(!prod.hidden&&PS.k===k){const pb=prod.querySelector('[data-fav]');if(pb){pb.classList.toggle('on',on);pb.setAttribute('aria-pressed',on);pb.setAttribute('aria-label',(on?'Scoate de la favorite':'Adaugă la favorite')+': '+it.n);pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop')}}
+ paintFavH();
+ if(hr&&hr.width)hearts(hr.left+hr.width/2,hr.top+hr.height/2);
+ toast(on?'♥ '+it.n+' e la Favoritele mele':it.n+' scos de la favorite');if(on&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();e.preventDefault();toggleFav(f.dataset.fav,f);return}
+ const a=e.target.closest('[data-add]');
+ if(a){e.stopPropagation();const it=byKey(a.dataset.add);if(it.vars.length>1)openProd(it.key);else{const inL=!!a.closest('#lst');addL(it.key,0,1);if(inL)flashL(it.key);else flyAdd(a)}return}
+ const b=e.target.closest('[data-k]');if(b&&!e.target.closest('#lst'))openProd(b.dataset.k)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!prod.hidden)closeProd();else if(!$('lst').hidden)closeL()}});
+
+// comandă din nou (ultima listă trimisă spre Bolt/Glovo, copiată sau golită; doar pe acest telefon)
+const AKEY='bigos-ultima';
+const sameL=(a,b)=>a.length===b.length&&a.every(r=>b.some(x=>x.k===r.k&&x.vi===r.vi&&x.q===r.q));
+function getSnap(){try{const o=JSON.parse(localStorage.getItem(AKEY));if(!o||!Array.isArray(o.list))return null;o.list=o.list.filter(r=>r&&byKey(r.k)&&byKey(r.k).vars[r.vi]&&r.q>0);return o.list.length?o:null}catch(e){return null}}
+function snapL(){if(!LIST.length)return;try{localStorage.setItem(AKEY,JSON.stringify({ts:Date.now(),list:LIST.map(r=>({k:r.k,vi:r.vi,q:r.q}))}))}catch(e){};paintAgain()}
+function ago(ts){const d=Math.floor((Date.now()-ts)/864e5);if(d<=0)return new Date(ts).getDate()===new Date().getDate()?'azi':'ieri';if(d===1)return 'ieri';if(d<7)return 'acum '+d+' zile';if(d<14)return 'acum o săptămână';if(d<60)return 'acum '+Math.floor(d/7)+' săptămâni';return 'acum mai mult timp'}
+let AGSAV=false,AGN='';
+function paintAgain(){const el=$('again');if(!el)return;const o=getSnap();if(!o){AGSAV=false;el.hidden=true;el.innerHTML='';return}
+ const sv=savOf(o.list);if(sv)AGSAV=false;
+ const n=o.list.reduce((s,r)=>s+r.q,0),t=o.list.reduce((s,r)=>s+rowP(r),0),inL=sameL(o.list,LIST);
+ const names=o.list.map(r=>{const it=byKey(r.k),v=it.vars[r.vi];return (r.q>1?r.q+'× ':'')+it.n+(v.l?' '+v.l:'')});
+ const th=o.list.slice(0,4).map(r=>`<span class="t">${thumb(byKey(r.k))}</span>`).join('')+(o.list.length>4?`<span class="t more">+${o.list.length-4}</span>`:'');
+ el.innerHTML=`<div class="ah"><span class="ai"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span><div><h3>Comandă din nou</h3><small>Ultima ta listă · ${ago(o.ts)}</small></div><button class="ax" id="agX" aria-label="Ascunde ultima listă"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="ath">${th}</div><p class="an">${esc(names.join(', '))}</p>
+ ${AGSAV?savForm('ag',AGN||savDef()):`${sv?`<p class="asv"><i>${BMK.replace('fill="none"','fill="currentColor"')}</i><span>Salvată ca <b>„${esc(sv.n)}”</b> · în Comenzile mele</span></p>`:''}<div class="af"><div><b>${lei(t)}</b><small>${n} ${n===1?'produs':'produse'}</small></div>${sv?'':`<button class="asb" id="agSv" aria-label="Salvează în Comenzile mele"><i>${BMK}</i><span>Salvează</span></button>`}<button class="pill r" id="agGo">${inL?'Vezi lista':'Pune în listă'}</button></div>`}`;
+ el.hidden=false;
+ if(AGSAV){savFormWire('ag',v=>AGN=v,()=>{AGSAV=false;AGN='';paintAgain()},nm=>{const cur=getSnap();if(cur)saveNamed(nm,cur.list);AGSAV=false;AGN='';paintAgain()});return}
+ const sb=$('agSv');if(sb)sb.onclick=()=>{AGSAV=true;AGN='';paintAgain();const i=$('agN');if(i){i.focus({preventScroll:true});i.select()}};
+ $('agX').onclick=()=>{try{localStorage.removeItem(AKEY)}catch(e){};paintAgain()};
+ const g=$('agGo');g.onclick=()=>{const cur=getSnap();if(!cur)return;
+  if(sameL(cur.list,LIST))return openL();
+  if(LIST.length&&!g.dataset.sure){g.dataset.sure=1;g.textContent='Înlocuiește lista actuală';return}
+  LIST=cur.list.map(r=>({k:r.k,vi:r.vi,q:r.q}));saveL();toast('✓ Lista e gata, ca data trecută');openL()};
+}
+addEventListener('bigos:list',paintAgain);
+{const _rl=window.BIGOS_HOOKS.reloadList;window.BIGOS_HOOKS.reloadList=function(){_rl();paintAgain()}}
+
+// comenzile mele (ca „Easy Order” la Domino's): liste salvate cu nume, redeschise de pe Acasă dintr-o apăsare; doar pe acest telefon
+const SKEY='bigos-comenzi',SMAX=4,SNAMES=['Comanda mea','Pentru familie','Prânzul meu','Seară de film'];
+let SAVING=false,SAVN='';
+const BMK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
+function getSav(){try{const a=JSON.parse(localStorage.getItem(SKEY));if(!Array.isArray(a))return [];
+ return a.filter(o=>o&&typeof o.n==='string'&&Array.isArray(o.list)).map(o=>({id:o.id,n:o.n,ts:o.ts,list:o.list.filter(r=>r&&byKey(r.k)&&byKey(r.k).vars[r.vi]&&r.q>0)})).filter(o=>o.list.length)}catch(e){return []}}
+function setSav(a){try{localStorage.setItem(SKEY,JSON.stringify(a))}catch(e){}paintSav();paintAgain()}
+const savOf=l=>l.length?getSav().find(o=>sameL(o.list,l)):null;
+function savDef(){const used=new Set(getSav().map(o=>o.n.toLowerCase()));return SNAMES.find(n=>!used.has(n.toLowerCase()))||'Comanda '+(used.size+1)}
+function savH(){if(!LIST.length)return '';const s=savOf(LIST);
+ if(s)return `<div class="lsv"><div class="lsvd"><i>${BMK.replace('fill="none"','fill="currentColor"')}</i><span><b>„${esc(s.n)}”</b><small>Salvată · o găsești pe Acasă</small></span><button id="lsvDel" aria-label="Scoate comanda ${esc(s.n)} de la salvate">Scoate</button></div></div>`;
+ if(SAVING)return `<div class="lsv">${savForm('lsv',SAVN||savDef())}</div>`;
+ const k=getSav().length;
+ return `<div class="lsv"><button class="lsvb" id="lsvB"><i>${BMK}</i><span><b>Salvează comanda</b><small>${k>=SMAX?'Ai '+SMAX+' salvate · cea mai veche se înlocuiește':'O pui din nou în listă de pe Acasă, dintr-o apăsare'}</small></span></button></div>`}
+// formularul de nume, comun pentru Lista mea (lsv) și cardul Comandă din nou (ag)
+function savForm(p,v){return `<form class="lsvf" id="${p}F"><label for="${p}N">Numele comenzii</label><input id="${p}N" maxlength="24" autocomplete="off" enterkeyhint="done" value="${esc(v)}"><div class="chips" role="group" aria-label="Nume rapide">${SNAMES.map(n=>`<button type="button" data-sn="${esc(n)}" aria-pressed="${n===v}">${esc(n)}</button>`).join('')}</div><div class="row"><button class="pill r" type="submit">Salvează</button><button class="pill o" type="button" id="${p}C">Renunț</button></div></form>`}
+function savFormWire(p,onIn,onCancel,onSave){const f=$(p+'F');if(!f)return;const inp=$(p+'N'),c=$(p+'C');if(c)c.onclick=onCancel;
+ inp.oninput=()=>{onIn(inp.value);f.querySelectorAll('[data-sn]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sn===inp.value.trim()))};
+ f.querySelectorAll('[data-sn]').forEach(x=>x.onclick=()=>{inp.value=x.dataset.sn;inp.oninput()});
+ f.onsubmit=e=>{e.preventDefault();onSave((inp.value||'').replace(/\s+/g,' ').trim().slice(0,24)||savDef())}}
+function saveNamed(n,list){let a=getSav().filter(o=>o.n.toLowerCase()!==n.toLowerCase());a.unshift({id:Date.now().toString(36),n,ts:Date.now(),list:list.map(r=>({k:r.k,vi:r.vi,q:r.q}))});
+ const cut=a.length>SMAX;a=a.slice(0,SMAX);setSav(a);toast('✓ „'+n+'” e salvată'+(cut?' (cea mai veche a ieșit)':''))}
+function savWire(){const b=$('lsvB');if(b)b.onclick=()=>{SAVING=true;SAVN='';renderL();const i=$('lsvN');if(i){i.focus({preventScroll:true});i.select()}};
+ const d=$('lsvDel');if(d)d.onclick=()=>{const s=savOf(LIST);if(s){setSav(getSav().filter(o=>o.id!==s.id));toast('Comanda a fost scoasă de la salvate')}renderL()};
+ savFormWire('lsv',v=>SAVN=v,()=>{SAVING=false;renderL()},n=>{SAVING=false;SAVN='';saveNamed(n,LIST);renderL()})}
+function paintSav(){const el=$('hSav');if(!el)return;const a=getSav();if(!a.length){el.hidden=true;$('hSavs').innerHTML='';return}
+ $('hSavN').textContent=a.length===1?'1 salvată':a.length+' salvate';
+ $('hSavs').innerHTML=a.map(o=>{const n=o.list.reduce((s,r)=>s+r.q,0),t=o.list.reduce((s,r)=>s+rowP(r),0),inL=sameL(o.list,LIST);
+  const names=o.list.map(r=>{const it=byKey(r.k),v=it.vars[r.vi];return (r.q>1?r.q+'× ':'')+it.n+(v.l?' '+v.l:'')}).join(', ');
+  const sh=o.list.length>4?3:4,th=o.list.slice(0,sh).map(r=>`<span class="t">${thumb(byKey(r.k))}</span>`).join('')+(o.list.length>sh?`<span class="t more">+${o.list.length-sh}</span>`:'');
+  return `<article class="svc" data-sv="${esc(o.id)}" aria-label="${esc(o.n)}, ${n} ${n===1?'produs':'produse'}, ${lei(t)}"><div class="svh"><h3>${esc(o.n)}</h3><button class="svx" data-svx aria-label="Șterge comanda ${esc(o.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="svt">${th}</div><p class="svn">${esc(names)}</p><div class="svf"><div><b>${lei(t)}</b><small>${n} ${n===1?'produs':n%100>=20||n%100===0?'de produse':'produse'}</small></div><button class="pill ${inL?'y':'r'}" data-svgo>${inL?'Vezi lista':'Pune în listă'}</button></div></article>`}).join('');
+ el.hidden=false}
+$('hSavs').addEventListener('click',e=>{const c=e.target.closest('.svc');if(!c)return;const o=getSav().find(x=>x.id===c.dataset.sv);if(!o)return paintSav();
+ const x=e.target.closest('[data-svx]');
+ if(x){if(x.classList.contains('sure')){setSav(getSav().filter(s=>s.id!==o.id));toast('„'+o.n+'” a fost ștearsă');return}
+  x.classList.add('sure');x.textContent='Șterge';x.setAttribute('aria-label','Confirmă ștergerea comenzii '+o.n);setTimeout(()=>{if(x.isConnected&&x.classList.contains('sure'))paintSav()},3500);return}
+ const g=e.target.closest('[data-svgo]');if(!g)return;
+ if(sameL(o.list,LIST))return openL();
+ if(LIST.length&&!g.dataset.sure){g.dataset.sure=1;g.textContent='Înlocuiește lista';return}
+ LIST=o.list.map(r=>({k:r.k,vi:r.vi,q:r.q}));saveL();toast('✓ „'+o.n+'” e în listă');openL()});
+addEventListener('bigos:list',paintSav);
+{const _rl2=window.BIGOS_HOOKS.reloadList;window.BIGOS_HOOKS.reloadList=function(){_rl2();paintSav()}}
+paintSav();
+paintAgain();
+
+// favoritele clientului și pe Acasă (aceleași date ca în Meniu, doar pe acest telefon)
+function paintFavH(){const el=$('hFav');if(!el)return;const fi=FAVS.map(f=>ALL.find(it=>favId(it)===f)).filter(Boolean);
+ if(!fi.length){el.hidden=true;$('hFavs').innerHTML='';return}
+ const sh=fi.slice(0,10);
+ $('hFavs').innerHTML=sh.map(it=>`<div class="hc fc" data-k="${it.key}" role="button" tabindex="0" aria-label="${esc(it.n)}, ${it.vars.length>1?'de la ':''}${lei(minP(it))}"><span class="fi">${thumb(it)}<span class="fh" aria-hidden="true">${HEART}</span></span><div><h3>${esc(it.n)}</h3><b>${it.vars.length>1?'<small>de la</small>':''}${lei(minP(it))}</b></div><button class="add" data-add="${it.key}" aria-label="Adaugă ${esc(it.n)} în listă">${PLUS}</button></div>`).join('')
+  +(fi.length>sh.length?`<button class="hc fmore" data-go="meniu"><b>+${fi.length-sh.length}</b><span>Vezi toate în meniu</span></button>`:'');
+ $('hFavAll').textContent=fi.length>1?'Toate ('+fi.length+')':'Vezi în meniu';
+ el.hidden=false}
+$('hFavAll').onclick=()=>go('meniu');
+$('hFavs').addEventListener('keydown',e=>{const c=e.target.closest('.fc');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProd(c.dataset.k)}});
+paintFavH();
+
+// „Sub 30 lei” pe Acasă: scurtătură spre filtrul din Meniu (aceleași prețuri, doar afișare)
+(()=>{const f=QF.find(x=>x.id==='sub30');if(!f||!$('hVal'))return;
+ const its=ALL.filter(f.t).sort((a,b)=>(!a.img-!b.img)||minP(a)-minP(b));if(!its.length)return;
+ const sh=its.slice(0,8);
+ $('hVals').innerHTML=sh.map(it=>`<div class="hc fc hvc" data-k="${it.key}" role="button" tabindex="0" aria-label="${esc(it.n)}, ${it.vars.length>1?'de la ':''}${lei(minP(it))}"><span class="fi">${thumb(it)}</span><div><h3>${esc(it.n)}</h3><b>${it.vars.length>1?'<small>de la</small>':''}${lei(minP(it))}</b></div><button class="add" data-add="${it.key}" aria-label="Adaugă ${esc(it.n)} în listă">${PLUS}</button></div>`).join('')
+  +`<button class="hc fmore vmore" data-qopen="sub30"><b>${its.length}</b><span>produse<br>sub 30 lei</span><em>Vezi toate</em></button>`;
+ $('hValAll').innerHTML=`Vezi toate (${its.length})<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+ $('hValAll').setAttribute('aria-label',`Vezi toate cele ${its.length} produse sub 30 de lei în meniu`);
+ const open=()=>{QSEL='sub30';$('mq').value='';paintQuick();mrender('');go('meniu')};
+ $('hValAll').onclick=open;
+ $('hVals').addEventListener('click',e=>{if(e.target.closest('[data-qopen]')){e.stopPropagation();open()}});
+ $('hVals').addEventListener('keydown',e=>{const c=e.target.closest(".hvc");if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProd(c.dataset.k)}});
+ $('hVal').hidden=false})();
+
+// populare pe Acasă
+{const b=$('hSub30'),f=QF.find(x=>x.id==='sub30');if(b&&f){const n=ALL.filter(f.t).length;b.setAttribute('aria-label','Vezi cele '+n+' produse sub 30 de lei în meniu');b.onclick=()=>{QSEL='sub30';$('mq').value='';paintQuick();mrender('');go('meniu')}}else if(b)b.hidden=true}
+$('popular').innerHTML=ALL.filter(it=>it.img&&(it.tag||it.n==='Bigos Combo')).slice(0,8).map(it=>`<button class="hc" data-k="${it.key}"><img src="assets/menu/${it.img}.webp" alt="" loading="lazy"><div>${tagH(it.tag)}<h3>${esc(it.n)}</h3><b>${it.vars.length>1?'de la ':''}${lei(minP(it))}</b></div></button>`).join('');
+
+/* sărbători: card festiv pe Acasă (1 dec – 7 ian, ora României), doar afișare locală */
+(()=>{const el=$('hFest'),XK='bigos-fest-x';
+ const now=()=>{const o={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(p=>o[p.type]=+p.value||0)}catch(e){const d=new Date();o.year=d.getFullYear();o.month=d.getMonth()+1;o.day=d.getDate();o.hour=d.getHours()}return o};
+ const zile=n=>n===1?'o zi':n<20?n+' zile':n+' de zile';
+ function phase(){const t=now(),Y=t.year,M=t.month,D=t.day,H=t.hour,dd=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(Y,M-1,D))/864e5);
+  if(M===12&&(D<24||(D===24&&H<18))){const n=dd(Y,12,25);return{k:Y+'-pre',chip:'Vine Crăciunul',big:n,unit:n===1?'zi':'zile',t:n===1?'Mâine e Crăciunul!':'Mai sunt '+zile(n)+' până la Crăciun',p:'Bucură-te de sărbători cu un burger BIGOS și joacă pentru puncte cât aștepți Moșul.'}}
+  if(M===12&&D<=26)return{k:Y+'-xmas',chip:'Sărbători fericite',t:'Crăciun fericit!',p:'Echipa BIGOS îți urează sărbători cu zâmbete, cu cei dragi și cu poftă bună.'};
+  if(M===12&&D<31){const n=dd(Y+1,1,1);return{k:Y+'-ny',chip:'Vine '+(Y+1),big:n,unit:n===1?'zi':'zile',t:'Mai sunt '+zile(n)+' până în '+(Y+1),p:'Mulțumim că ai fost alături de BIGOS în '+Y+'. Ne vedem și la anul!'}}
+  if(M===12)return{k:Y+'-rev',chip:'Revelion',t:'Ultima zi din '+Y+'!',p:'Un an plin de burgeri se încheie. Îți mulțumim că ai fost cu noi și îți dorim un '+(Y+1)+' cu poftă!'};
+  if(M===1&&D<=7)return{k:Y+'-lma',chip:'An nou fericit',t:'La mulți ani, '+Y+'!',p:'Zâmbește, Bigos te iubește! Îți dorim un an nou cu sănătate, bucurii și burgeri buni.'};
+  return null}
+ const flakes=Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*1.37)%8}s;animation-duration:${7+(i%5)*1.6}s;--s:${.6+(i%4)*.22}"></i>`).join('');
+ const bulbs=Array.from({length:11},(_,i)=>`<i style="animation-delay:${(i%3)*.5}s"></i>`).join('');
+ const HAT='<svg class="fhat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40C14 18 30 6 50 8c-4 6-4 14 0 24z" fill="#da291c"/><path d="M14 30c10-12 22-18 36-18" stroke="#a51d12" stroke-width="3" fill="none" opacity=".5"/><rect x="2" y="34" width="56" height="12" rx="6" fill="#fff"/><circle cx="52" cy="10" r="7" fill="#fff"/></svg>';
+ let cur='';
+ function paint(){const f=phase();let x='';try{x=localStorage.getItem(XK)||''}catch(e){}
+  if(!f||x===f.k){if(!el.hidden){el.hidden=true;el.innerHTML=''}cur='';return}
+  const sig=f.k+'|'+f.t;if(sig===cur)return;cur=sig;
+  el.innerHTML=`<div class="fsnow" aria-hidden="true">${flakes}</div><div class="fgar" aria-hidden="true">${bulbs}</div>
+<button class="fx" id="hFestX" aria-label="Ascunde mesajul de sărbători"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="fbody"><div class="ftx"><span class="fchip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M3 10.5l3.5-.5L5 6.8M21 13.5l-3.5.5 1.5 3.2M3 13.5l3.5.5L5 17.2M21 10.5l-3.5-.5L19 6.8"/></svg>${esc(f.chip)}</span>
+<h2 id="hFestT">${esc(f.t)}</h2><p>${esc(f.p)}</p></div>
+<div class="fart">${f.big!=null?`<div class="fcnt" aria-hidden="true"><b>${f.big}</b><small>${f.unit}</small></div>`:''}<span class="flogo">${HAT}<img src="assets/logo.png" alt=""></span></div></div>
+<div class="fbtn"><button class="pill y" data-go="meniu">Vezi meniul</button><button class="pill o" data-go="jocuri">Joacă</button></div>`;
+  el.hidden=false;
+  $('hFestX').onclick=()=>{try{localStorage.setItem(XK,f.k)}catch(e){}el.classList.add('out');setTimeout(()=>{el.classList.remove('out');cur='';paint()},240)}}
+ paint();setInterval(paint,60000);window.BIGOS_FEST=paint;
+})();
+
+// bandă „Ești offline” (meniul, lista și codurile salvate merg și fără internet)
+const offU=()=>{$('offb').hidden=navigator.onLine!==false};addEventListener('online',offU);addEventListener('offline',offU);offU();
+go((location.hash||'#acasa').slice(1));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+/* onboarding la prima deschidere */
+(()=>{const O=$('onb'),S=$('onbS'),N=$('onbN'),A=$('onbA'),D=[...$('onbD').children],K='bigos-onb';let last=null;
+ const idx=()=>Math.round(S.scrollLeft/Math.max(1,S.clientWidth));
+ const paint=()=>{const i=idx();$('onbD').style.setProperty('--k',i);D.forEach((d,j)=>d.classList.toggle('on',j===i));const end=i>=2;N.textContent=end?'Hai să începem':'Mai departe';const sa=end&&!(window.BIGOS_ACCOUNT&&window.BIGOS_ACCOUNT.user);A.style.visibility=sa?'visible':'hidden';A.tabIndex=sa?0:-1;S.querySelectorAll('.onbp').forEach((p,j)=>p.classList.toggle('on',j===i))};
+ const close=to=>{O.classList.add('out');try{localStorage.setItem(K,'1')}catch(e){};setTimeout(()=>{O.hidden=true;O.classList.remove('out');document.documentElement.style.overflow='';if(to)location.hash=to;else if(last)last.focus()},220)};
+ const open=()=>{last=document.activeElement;O.hidden=false;document.documentElement.style.overflow='hidden';S.scrollLeft=0;paint();setTimeout(()=>N.focus(),50)};
+ let t;S.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(paint,60)},{passive:true});
+ N.onclick=()=>{const i=idx();if(i>=2)close('acasa');else S.scrollTo({left:(i+1)*S.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ D.forEach((d,j)=>d.onclick=()=>S.scrollTo({left:j*S.clientWidth,behavior:'smooth'}));
+ $('onbSkip').onclick=()=>close();A.onclick=()=>close('cont');
+ O.addEventListener('keydown',e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight'){e.preventDefault();N.click()}else if(e.key==='ArrowLeft'){e.preventDefault();S.scrollTo({left:Math.max(0,idx()-1)*S.clientWidth,behavior:'smooth'})}});
+ $('onbOpen').onclick=open;
+ window.BIGOS_ONB=open;
+ // doar pentru instalări noi: fără nimic salvat de aplicație pe telefon (clienții existenți nu-l văd)
+ let fresh=false;try{if(!localStorage.getItem(K)){fresh=!Object.keys(localStorage).some(k=>/^(bigos|sb-)/.test(k));if(!fresh)localStorage.setItem(K,'1')}}catch(e){}
+ if(fresh&&!/[?&]noonb/.test(location.search))open();
+})();
+
+}
+</script>
+<div class="prod" id="acct" hidden><div id="acctIn"></div></div>
+<script src="account.js?v=1.9.56"></script>
+<script src="timer.js?v=1.9.56"></script>
+<script src="rewards.js?v=1.9.56"></script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:' && !/^localhost$/.test(location.hostname) && !(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
