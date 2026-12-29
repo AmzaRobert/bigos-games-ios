@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc72c">
+<title>Casa BIGOS · verificare coduri</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+main{max-width:440px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
+[hidden]{display:none!important}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:999px;padding:5px;box-shadow:var(--sh)}
+.modes button{min-height:46px;border-radius:999px;font:700 16px/1 Oswald,sans-serif;text-transform:uppercase;color:var(--mut)}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:18px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.card label:first-child,.pane>label:first-child{margin-top:0}
+input{width:100%;box-sizing:border-box;min-height:58px;border-radius:14px;border:2px solid #cdbb9a;padding:0 14px;font:700 26px Oswald,sans-serif;letter-spacing:3px;background:#fffdf7;color:var(--ink);user-select:text;-webkit-user-select:text}
+input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(218,41,28,.18)}
+input::placeholder{color:#b9a88c;font-weight:600}
+.up{text-transform:uppercase}
+.scanned{border-color:#1f9d55;background:#eefaf2}
+.money{position:relative}.money input{padding-right:64px}.money span{position:absolute;right:16px;top:0;height:58px;display:grid;place-items:center;font:700 20px Oswald,sans-serif;color:var(--mut)}
+#pin{letter-spacing:6px}
+.hint{margin:6px 0 0;font-size:14px;color:var(--mut);font-weight:800}.hint.g{color:#157040}
+.card .pill{width:100%;margin-top:16px}
+.card .pill svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.card .pill:disabled{opacity:.6}
+#out{border-radius:22px;padding:20px 16px;text-align:center;color:#fff;box-shadow:var(--sh);overflow-wrap:anywhere}
+#out.ok{background:#157a40}#out.no{background:var(--red)}
+#out i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;margin:0 auto 10px}
+#out i svg{width:38px;height:38px;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#out.ok i svg{stroke:#157a40}#out.no i svg{stroke:var(--red)}
+#out b{display:block;font:700 28px/1.2 Oswald,sans-serif;text-transform:uppercase}
+#out span{display:block;font:800 16px/1.4 Nunito,sans-serif;margin-top:6px}
+.note{font-size:13.5px;color:var(--mut);text-align:center;margin:0}
+#cam{position:fixed;inset:0;z-index:80;background:#160c05;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);gap:14px}
+#cam h2{font-size:22px;text-transform:uppercase;text-align:center}
+.cview{position:relative;border-radius:22px;overflow:hidden;background:#000;min-height:0}
+.cview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cview::after{content:"";position:absolute;left:50%;top:50%;width:min(68%,260px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--y);border-radius:24px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+#camMsg{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;background:rgba(22,12,5,.85);border-radius:14px;padding:10px 12px;text-align:center;font-weight:800;font-size:15px;margin:0}
+#cam .pill{width:100%;max-width:440px;margin:0 auto}
+</style>
+</head>
+<body class="nonav">
+<header class="bar"><div class="ttl">Casa BIGOS<small id="sub">Verificare coduri (jackpot și recompense)</small></div><img class="lg" src="assets/logo.png" alt="BIGOS"></header>
+<main>
+<div class="modes" id="modes" role="group" aria-label="Ce faci acum" hidden>
+<button type="button" id="mV" aria-pressed="true">Coduri</button>
+<button type="button" id="mM" aria-pressed="false">Puncte pe bon</button>
+</div>
+<div id="out" role="status" aria-live="assertive" hidden></div>
+<form class="card" id="f" novalidate>
+<div class="pane" id="pV">
+<label for="code">Codul clientului</label>
+<input id="code" class="up" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABC123">
+<p class="hint g" id="codeH" hidden>Cod scanat. Apasă butonul roșu ca să-l folosești.</p>
+</div>
+<div class="pane" id="pM" hidden>
+<label for="mem">Codul de client (8 semne)</label>
+<input id="mem" class="up" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="A1B2C3D4">
+<label for="lei">Cât e bonul</label>
+<div class="money"><input id="lei" inputmode="decimal" autocomplete="off" placeholder="40"><span>lei</span></div>
+<p class="hint" id="leiH"></p>
+</div>
+<label for="pin">PIN-ul casei</label>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off">
+<button class="pill r" id="go">Verifică și folosește codul</button>
+<button class="pill y" id="scan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Scanează QR</span></button>
+</form>
+<p class="note" id="note">Un cod valid se marchează imediat ca folosit și nu mai poate fi folosit a doua oară.</p>
+</main>
+<div id="cam" role="dialog" aria-modal="true" aria-labelledby="camT" hidden>
+<h2 id="camT">Pune codul QR în chenar</h2>
+<div class="cview"><video id="vid" playsinline muted></video><p id="camMsg" role="status">Pornește camera…</p></div>
+<button class="pill y" id="camX" type="button">Închide camera</button>
+</div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="casa.js"></script>
+</body>
+</html>
